@@ -899,3 +899,7 @@ footer{background:linear-gradient(to bottom,var(--lime),#eef7c8 18%,var(--cream)
  .partners{min-height:68vh}
  .foot-figure{height:260px}
 }
+/* footer full-body DJ cutout */
+.foot-figure{height:min(64vh,580px);margin:-110px auto 0}
+.foot-biz{margin-top:14px}
+@media(max-width:820px){.foot-figure{height:430px;margin-top:-70px}}
