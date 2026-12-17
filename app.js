@@ -250,10 +250,7 @@ void main(){
  float ph=0.96; float pw=ph*0.83/uAspect;
  vec2 puv=vec2((duv.x-.5)/pw+.5+uTilt.x,(duv.y-0.0)/ph+uTilt.y);
  float inside=step(0.,puv.x)*step(puv.x,1.)*step(0.,puv.y)*step(puv.y,1.);
- vec2 aq=vec2((puv.x-.5)*2.,(puv.y-.78)*2.6);
- float arch=smoothstep(1.02,.97,length(aq));
- inside*=mix(1.,arch,step(.78,puv.y));
- inside*=smoothstep(0.,.012,puv.x)*smoothstep(1.,.988,puv.x);
+
  vec4 head=texture2D(tHead,puv);
  vec4 visor=texture2D(tVisor,puv);
  float reveal=clamp(fluid*2.4+uHover,0.,1.);
@@ -283,8 +280,8 @@ gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
 gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);done&&done()};
 img.src=src;return t}
 var ready=0;function onReady(){if(++ready===2)hero.classList.add("gl-on")}
-loadTex(0,"assets/real/z08.webp",onReady);
-loadTex(1,"assets/real/z17.webp",onReady);
+loadTex(0,"assets/hero-bust2.png",onReady);
+loadTex(1,"assets/hero-visor2.png",onReady);
 /* fluid trail canvas */
 var fc=document.createElement("canvas");fc.width=256;fc.height=256;
 var fx=fc.getContext("2d");fx.fillStyle="#000";fx.fillRect(0,0,256,256);
