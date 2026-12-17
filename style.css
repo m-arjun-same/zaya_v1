@@ -623,3 +623,9 @@ html,body{overflow-x:clip}
 @media(max-width:760px){.hall-head{grid-template-columns:1fr;padding-bottom:12vh}.hall-head p{max-width:86vw}.store-head{max-width:88vw;margin-left:20px}}
 
 .hero-bust{display:none}
+
+/* manifesto proper size + line masks */
+.story-manifesto h2{font-size:5.4vw;line-height:1.02}
+.mline{display:block;overflow:hidden;padding:.06em 0}
+.mline>*{will-change:transform}
+@media(max-width:760px){.story-manifesto h2{font-size:8.6vw}}

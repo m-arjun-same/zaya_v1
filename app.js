@@ -452,3 +452,13 @@ if(core&&!core.querySelector(".sigdraw")){
   scrollTrigger:{trigger:core,start:"top 85%",end:"top 30%",scrub:1}});
 }
 })();
+
+/* manifesto line build, scrubbed */
+(function(){
+if(!window.gsap||!window.ScrollTrigger)return;
+var lines=document.querySelectorAll(".story-manifesto .mline");
+lines.forEach(function(l,i){
+ gsap.fromTo(l,{yPercent:110,opacity:0},{yPercent:0,opacity:1,ease:"power3.out",
+  scrollTrigger:{trigger:".story",start:"top 78%",end:"top 18%",scrub:1}});
+});
+})();
