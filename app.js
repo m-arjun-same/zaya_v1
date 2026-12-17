@@ -218,3 +218,112 @@ for(var i=1;i<=14;i++){var n=String(i).padStart(2,"0");
 h+="<a class='booth' target='_blank' rel='noopener' href='https://wa.me/61470528741?text="+encodeURIComponent("Hi ZAYA, booth "+n+" enquiry for this Saturday")+"'>"
 +"<img src='"+imgs[i%4]+"' alt='Booth "+n+"' loading='lazy'><span class='lab'>Booth <b>"+n+"</b></span></a>";}
 b2.innerHTML=h;}})();
+
+/* Hero helmet effect — own WebGL: fluid cursor reveals visor portrait.
+   Behaviour/values learned from mirror study: movement intensity .075,
+   ease .025, hover reveal 1.5s expo, bg #F8F8F3, lime #D2FF00,
+   cursor tones #CFD2C5/#E8E8DF, outline #CBCBB9. */
+(function(){
+var cv=document.getElementById("heroGL"); if(!cv)return;
+var gl=cv.getContext("webgl",{alpha:false,antialias:true}); if(!gl)return;
+var hero=document.querySelector(".hero");
+function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(s));return null}return s}
+var vs=sh(gl.VERTEX_SHADER,"attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}");
+var fs=sh(gl.FRAGMENT_SHADER,`
+precision highp float;varying vec2 vUv;
+uniform sampler2D tHead,tVisor,tFluid;
+uniform float uTime,uHover,uAspect;uniform vec2 uTilt;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p*=2.03;a*=.5;}return v;}
+void main(){
+ vec2 uv=vUv;
+ float n=fbm(uv*vec2(uAspect,1.)*3.+vec2(uTime*.03,uTime*.02));
+ vec3 bg=mix(vec3(.973,.973,.953),vec3(.949,.949,.918),smoothstep(.35,.75,n));
+ bg=mix(bg,vec3(.824,1.,0.),smoothstep(.78,.92,n)*.16);
+ float contour=smoothstep(.012,.0,abs(fract(n*7.)-.5)-.44);
+ bg=mix(bg,vec3(.796,.796,.725),contour*.35);
+ float fluid=texture2D(tFluid,uv).r;
+ vec2 duv=uv+vec2(n-.5)*.012*(0.5+fluid*2.2);
+ float ph=0.96; float pw=ph*0.83/uAspect;
+ vec2 puv=vec2((duv.x-.5)/pw+.5+uTilt.x,(duv.y-0.0)/ph+uTilt.y);
+ float inside=step(0.,puv.x)*step(puv.x,1.)*step(0.,puv.y)*step(puv.y,1.);
+ vec4 head=texture2D(tHead,puv);
+ vec4 visor=texture2D(tVisor,puv);
+ float reveal=clamp(fluid*1.6+uHover,0.,1.);
+ reveal=smoothstep(.18,.55,reveal);
+ float edge=smoothstep(.10,.18,fluid)*(1.-smoothstep(.30,.55,fluid));
+ vec4 person=mix(head,visor,reveal);
+ vec3 col=bg;
+ col=mix(col,vec3(.812,.824,.773),edge*inside*person.a*.8);
+ col=mix(col,person.rgb,inside*person.a);
+ gl_FragColor=vec4(col,1.);
+}`);
+if(!vs||!fs)return;
+var prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return;
+gl.useProgram(prog);
+var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+var loc=gl.getAttribLocation(prog,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+function tex(unit){var t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return t}
+function loadTex(unit,src,done){var t=tex(unit),img=new Image();
+img.onload=function(){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
+gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);done&&done()};
+img.src=src;return t}
+var ready=0;function onReady(){if(++ready===2)hero.classList.add("gl-on")}
+loadTex(0,"assets/hero-bust.webp",onReady);
+loadTex(1,"assets/hero-visor.webp",onReady);
+/* fluid trail canvas */
+var fc=document.createElement("canvas");fc.width=256;fc.height=256;
+var fx=fc.getContext("2d");fx.fillStyle="#000";fx.fillRect(0,0,256,256);
+var fluidTex=tex(2);
+var mouse={x:.5,y:.55,px:.5,py:.55,down:false};
+hero.addEventListener("pointermove",function(e){var r=hero.getBoundingClientRect();
+mouse.x=(e.clientX-r.left)/r.width;mouse.y=1-(e.clientY-r.top)/r.height;});
+hero.addEventListener("touchmove",function(e){var t=e.touches[0],r=hero.getBoundingClientRect();
+mouse.x=(t.clientX-r.left)/r.width;mouse.y=1-(t.clientY-r.top)/r.height;},{passive:true});
+var hover={v:0};
+var ticket=document.querySelector(".hero .ticket");
+if(ticket){ticket.addEventListener("mouseenter",function(){
+gsap.to(hover,{v:1,duration:1.5,ease:"expo.inOut",overwrite:true})});
+ticket.addEventListener("mouseleave",function(){
+gsap.to(hover,{v:0,duration:1.5,ease:"expo.inOut",overwrite:true})});}
+var U={};["tHead","tVisor","tFluid","uTime","uHover","uAspect","uTilt"].forEach(function(n){U[n]=gl.getUniformLocation(prog,n)});
+gl.uniform1i(U.tHead,0);gl.uniform1i(U.tVisor,1);gl.uniform1i(U.tFluid,2);
+var tilt={x:0,y:0},start=performance.now();
+function resize(){var r=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+cv.width=r.width*d;cv.height=r.height*d;gl.viewport(0,0,cv.width,cv.height)}
+resize();addEventListener("resize",resize);
+(function frame(now){
+ requestAnimationFrame(frame);
+ if(ready<2)return;
+ /* fade trail */
+ fx.globalCompositeOperation="source-over";fx.fillStyle="rgba(0,0,0,0.045)";fx.fillRect(0,0,256,256);
+ var dx=mouse.x-mouse.px,dy=mouse.y-mouse.py,speed=Math.hypot(dx,dy);
+ if(speed>0.0004){var steps=Math.min(24,Math.ceil(speed*220));
+  for(var i=0;i<steps;i++){var t=i/steps,x=(mouse.px+dx*t)*256,y=(1-(mouse.py+dy*t))*256;
+   var rad=14+Math.min(30,speed*260);
+   var g=fx.createRadialGradient(x,y,0,x,y,rad);
+   g.addColorStop(0,"rgba(255,255,255,0.55)");g.addColorStop(1,"rgba(255,255,255,0)");
+   fx.fillStyle=g;fx.beginPath();fx.arc(x,y,rad,0,7);fx.fill();}}
+ mouse.px=mouse.x;mouse.py=mouse.y;
+ gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,fluidTex);
+ gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,fc);
+ tilt.x+=(((mouse.x-.5)*.075)-tilt.x)*.09;
+ tilt.y+=(((mouse.y-.5)*-.05)-tilt.y)*.09;
+ gl.uniform1f(U.uTime,(now-start)/1000);
+ gl.uniform1f(U.uHover,hover.v);
+ gl.uniform1f(U.uAspect,cv.width/cv.height);
+ gl.uniform2f(U.uTilt,tilt.x,tilt.y);
+ gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+})(performance.now());
+})();

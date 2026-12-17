@@ -433,3 +433,6 @@ footer{padding:22px}
 .cta-seam{display:none}
 .ticket{min-height:200px}
 }
+
+#heroGL{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hero.gl-on .hero-bust,.hero.gl-on .liquid,.hero.gl-on #blob{display:none}
