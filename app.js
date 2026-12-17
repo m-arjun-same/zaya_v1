@@ -212,3 +212,9 @@ gsap.to(el,{y:(i-1)*-46,ease:"none",scrollTrigger:{trigger:".store",start:"top b
 (function(){var m=document.getElementById("mq1");
 if(m&&!m.innerHTML){var t="";for(var i=0;i<8;i++)t+="<span>ZAYA — Saturdays only ✦ 10 PM — 3 AM ✦ Potts Point ✦&nbsp;</span>";
 m.innerHTML=t;if(window.gsap)gsap.to(m,{xPercent:-50,ease:"none",duration:30,repeat:-1});}})();
+(function(){var b2=document.getElementById("booths2");
+if(b2){var imgs=["assets/booth.webp","assets/hero-crowd.webp","assets/bottle.webp","assets/dance.webp"],h="";
+for(var i=1;i<=14;i++){var n=String(i).padStart(2,"0");
+h+="<a class='booth' target='_blank' rel='noopener' href='https://wa.me/61470528741?text="+encodeURIComponent("Hi ZAYA, booth "+n+" enquiry for this Saturday")+"'>"
++"<img src='"+imgs[i%4]+"' alt='Booth "+n+"' loading='lazy'><span class='lab'>Booth <b>"+n+"</b></span></a>";}
+b2.innerHTML=h;}})();
