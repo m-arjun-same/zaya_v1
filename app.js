@@ -428,3 +428,30 @@ gsap.to(track,{x:function(){return -(track.scrollWidth-innerWidth)},ease:"none",
   sec.style.color=p>.62?"#282C20":"#F4F4ED";
  }}});
 })();
+
+/* scrubbed reveals (replace timed feel) + hall column parallax */
+(function(){
+if(!window.gsap||!window.ScrollTrigger)return;
+document.querySelectorAll(".rv").forEach(function(el){
+ gsap.fromTo(el,{y:60,opacity:0},{y:0,opacity:1,ease:"none",
+  scrollTrigger:{trigger:el,start:"top 92%",end:"top 62%",scrub:1}});
+});
+var booths=document.querySelectorAll(".booths .booth");
+booths.forEach(function(b,i){
+ gsap.to(b,{y:(i%2? -70:30),ease:"none",
+  scrollTrigger:{trigger:b.parentElement,start:"top bottom",end:"bottom top",scrub:1}});
+});
+/* signature stroke draw in message */
+var core=document.querySelector(".msg-core");
+if(core&&!core.querySelector(".sigdraw")){
+ var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute("viewBox","0 0 600 200");svg.setAttribute("class","sigdraw");
+ svg.style.cssText="position:absolute;inset:-18% -22%;width:144%;height:136%;pointer-events:none;overflow:visible";
+ svg.innerHTML='<path d="M30 150 C120 30 200 190 290 80 S470 20 570 120" fill="none" stroke="#D2FF00" stroke-width="13" stroke-linecap="round"/>';
+ core.style.position="relative";core.appendChild(svg);
+ var path=svg.querySelector("path"),len=path.getTotalLength();
+ path.style.strokeDasharray=len;path.style.strokeDashoffset=len;
+ gsap.to(path,{strokeDashoffset:0,ease:"none",
+  scrollTrigger:{trigger:core,start:"top 85%",end:"top 30%",scrub:1}});
+}
+})();

@@ -546,3 +546,57 @@ repeating-radial-gradient(ellipse 52% 38% at 78% 30%,transparent 0 52px,rgba(244
 .sf-chip{position:absolute;border:1px solid currentColor;border-radius:8px;padding:8px 16px;font-weight:900;font-size:20px}
 .sf-chip span{font-size:10px;text-transform:uppercase;letter-spacing:.1em}
 @media(max-width:760px){.story-manifesto h2{font-size:10.5vw}.story-field{width:340vw}}
+
+/* === side-by-side fix pass === */
+/* contours + whitespace */
+.message,.doors,.store,.partners,.socials,.hall{position:relative}
+.message::before,.doors::before,.store::before,.partners::before,.socials::before{content:"";position:absolute;inset:0;opacity:.10;pointer-events:none;
+background:repeating-radial-gradient(ellipse 70% 48% at 22% 68%,transparent 0 54px,currentColor 55px 56px,transparent 57px 112px),
+repeating-radial-gradient(ellipse 60% 42% at 82% 24%,transparent 0 60px,currentColor 61px 62px,transparent 63px 124px)}
+.store,.partners,.socials{padding-top:22vh;padding-bottom:22vh}
+.hall{padding-bottom:0}
+.hall-foot{padding:16vh 20px 14vh}
+/* serif = grotesque size */
+.h-mix .ser{font-size:1em;letter-spacing:-.02em}
+/* hero ticket narrower */
+.ticket{width:150px}
+/* message: small centre, empty dark */
+.message{min-height:120vh}
+.msg-core{max-width:34vw;margin:0 auto}
+.message .mp{width:13vw;opacity:.9}
+/* manifesto centred ragged */
+.story-manifesto{justify-content:center;padding:0 12vw}
+.story-manifesto h2{text-align:center;font-size:5.7vw;line-height:.95}
+/* gallery captions above, square corners */
+.sf figcaption{order:0;margin:0 0 8px}
+.sf img{border-radius:0}
+/* doors: cutouts bleed, text hugs seam */
+.doors{overflow:hidden}
+.doors .side{width:24vw;max-height:92vh;object-fit:cover}
+.doors .side.l{left:-7vw}.doors .side.r{right:-7vw}
+.doors-grid{max-width:44vw;margin:0 auto}
+.door:first-child{text-align:right}
+.door:last-child{text-align:left}
+/* hall: near-touching, black padding, curved bottom */
+.booths{gap:8px;padding:0 8px}
+.booth{border-radius:8px;background:#14160F}
+.booth img{height:58%;margin-top:16%;object-fit:cover;width:82%;margin-left:9%}
+.hall-foot{border-radius:0 0 50% 50%/0 0 60px 60px}
+/* store bleed */
+.store{overflow:visible}
+.store-photos .sp.b{transform:translateX(6vw) rotate(3deg)}
+.store-photos .sp.c{transform:translateY(4vh) rotate(-3deg)}
+/* partners giant script */
+.partners .script.diag{font-size:13vw;opacity:.9;transform:rotate(-7deg);line-height:.8}
+/* fan bigger */
+.fan figure{width:19vw;border-radius:48px}
+.fan figure:nth-child(1){transform:rotate(-18deg)}
+.fan figure:nth-child(2){transform:rotate(-12deg)}
+.fan figure:nth-child(3){transform:rotate(-6deg)}
+.fan figure:nth-child(5){transform:rotate(6deg)}
+.fan figure:nth-child(6){transform:rotate(12deg)}
+.fan figure:nth-child(7){transform:rotate(18deg)}
+/* footer centre columns */
+.foot-cols{text-align:center}
+.foot-cols div{text-align:center}
+@media(max-width:760px){.msg-core{max-width:78vw}.doors-grid{max-width:86vw}.fan figure{width:44vw}.story-manifesto h2{font-size:9.5vw}}
