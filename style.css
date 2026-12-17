@@ -436,3 +436,18 @@ footer{padding:22px}
 
 #heroGL{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .hero.gl-on .hero-bust,.hero.gl-on .liquid,.hero.gl-on #blob{display:none}
+
+/* mirror exact tokens + party gallery */
+:root{--cream:#F4F4ED;--sage:#DDE1D2;--sage2:#B4B8A5;--pad:20px;--gap:20px}
+.manifesto,.doors,.hall,.tickets,.socials,.store,.partners,.message,.cta-band,
+.seasons,.laurels,.venue-card,.schedule,.bwcollage,.statement.dark-st{padding-left:var(--pad);padding-right:var(--pad)}
+.booths{gap:var(--gap)}
+.booth{aspect-ratio:406.89/411;border-radius:16px}
+.booth img{inset:0;left:0;top:0;width:100%;height:100%;aspect-ratio:auto;transform:none;object-fit:cover}
+.booth:hover img,.booth:focus img{width:100%;height:100%;top:0;transform:scale(1.06)}
+.booth .lab{font-size:17px}
+.micro{font-size:10px;letter-spacing:0}
+.fan figure{border-radius:48px}
+header{padding:20px}
+.hero{padding-left:20px;padding-right:20px}
+.hero-meta{left:20px;right:20px}

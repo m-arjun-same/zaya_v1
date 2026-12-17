@@ -213,10 +213,10 @@ gsap.to(el,{y:(i-1)*-46,ease:"none",scrollTrigger:{trigger:".store",start:"top b
 if(m&&!m.innerHTML){var t="";for(var i=0;i<8;i++)t+="<span>ZAYA — Saturdays only ✦ 10 PM — 3 AM ✦ Potts Point ✦&nbsp;</span>";
 m.innerHTML=t;if(window.gsap)gsap.to(m,{xPercent:-50,ease:"none",duration:30,repeat:-1});}})();
 (function(){var b2=document.getElementById("booths2");
-if(b2){var imgs=["assets/booth.webp","assets/hero-crowd.webp","assets/bottle.webp","assets/dance.webp"],h="";
-for(var i=1;i<=14;i++){var n=String(i).padStart(2,"0");
-h+="<a class='booth' target='_blank' rel='noopener' href='https://wa.me/61470528741?text="+encodeURIComponent("Hi ZAYA, booth "+n+" enquiry for this Saturday")+"'>"
-+"<img src='"+imgs[i%4]+"' alt='Booth "+n+"' loading='lazy'><span class='lab'>Booth <b>"+n+"</b></span></a>";}
+if(b2){var moments=[["party-1","The booths"],["party-2","The DJ"],["party-3","Birthdays"],["party-4","The floor"],["hero-crowd","Grand opening"],["booth","VIP"],["hero-bottle","Bottles"],["dance","Afro House"],["hero","The room"],["bottle","Bottle service"],["party-4","Lasers"],["party-1","Sparklers"],["party-3","Confetti"],["party-2","Peak hour"],["hero-crowd","Hands up"],["dance","Euro anthems"]];var h="";
+for(var i=1;i<=16;i++){var n=String(i).padStart(2,"0");
+h+="<a class='booth' target='_blank' rel='noopener' href='https://wa.me/61470528741?text="+encodeURIComponent("Hi ZAYA, tickets and tables for this Saturday please")+"'>"
++"<img src='assets/"+moments[i-1][0]+".webp' alt='"+moments[i-1][1]+"' loading='lazy'><span class='lab'>"+moments[i-1][1]+" <b>Sat</b></span></a>";}
 b2.innerHTML=h;}})();
 
 /* Hero helmet effect — own WebGL: fluid cursor reveals visor portrait.
@@ -242,9 +242,9 @@ void main(){
  vec2 uv=vUv;
  float n=fbm(uv*vec2(uAspect,1.)*3.+vec2(uTime*.03,uTime*.02));
  vec3 bg=mix(vec3(.973,.973,.953),vec3(.949,.949,.918),smoothstep(.35,.75,n));
- bg=mix(bg,vec3(.824,1.,0.),smoothstep(.78,.92,n)*.16);
+ bg=mix(bg,vec3(.824,1.,0.),smoothstep(.80,.94,n)*.10);
  float contour=smoothstep(.012,.0,abs(fract(n*7.)-.5)-.44);
- bg=mix(bg,vec3(.796,.796,.725),contour*.35);
+ bg=mix(bg,vec3(.796,.796,.725),contour*.16);
  float fluid=texture2D(tFluid,uv).r;
  vec2 duv=uv+vec2(n-.5)*.012*(0.5+fluid*2.2);
  float ph=0.96; float pw=ph*0.83/uAspect;
@@ -252,8 +252,8 @@ void main(){
  float inside=step(0.,puv.x)*step(puv.x,1.)*step(0.,puv.y)*step(puv.y,1.);
  vec4 head=texture2D(tHead,puv);
  vec4 visor=texture2D(tVisor,puv);
- float reveal=clamp(fluid*1.6+uHover,0.,1.);
- reveal=smoothstep(.18,.55,reveal);
+ float reveal=clamp(fluid*2.4+uHover,0.,1.);
+ reveal=smoothstep(.08,.42,reveal);
  float edge=smoothstep(.10,.18,fluid)*(1.-smoothstep(.30,.55,fluid));
  vec4 person=mix(head,visor,reveal);
  vec3 col=bg;
@@ -298,7 +298,11 @@ ticket.addEventListener("mouseleave",function(){
 gsap.to(hover,{v:0,duration:1.5,ease:"expo.inOut",overwrite:true})});}
 var U={};["tHead","tVisor","tFluid","uTime","uHover","uAspect","uTilt"].forEach(function(n){U[n]=gl.getUniformLocation(prog,n)});
 gl.uniform1i(U.tHead,0);gl.uniform1i(U.tVisor,1);gl.uniform1i(U.tFluid,2);
-var tilt={x:0,y:0},start=performance.now();
+var tilt={x:0,y:0},start=performance.now(),demo=0;
+setTimeout(function(){var t0=performance.now();
+(function sweep(now){var t=(now-t0)/1600;if(t>1)return;
+mouse.x=.28+.44*t;mouse.y=.62-.22*Math.sin(t*Math.PI);
+requestAnimationFrame(sweep)})(t0)},900);
 function resize(){var r=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
 cv.width=r.width*d;cv.height=r.height*d;gl.viewport(0,0,cv.width,cv.height)}
 resize();addEventListener("resize",resize);
@@ -306,13 +310,13 @@ resize();addEventListener("resize",resize);
  requestAnimationFrame(frame);
  if(ready<2)return;
  /* fade trail */
- fx.globalCompositeOperation="source-over";fx.fillStyle="rgba(0,0,0,0.045)";fx.fillRect(0,0,256,256);
+ fx.globalCompositeOperation="source-over";fx.fillStyle="rgba(0,0,0,0.022)";fx.fillRect(0,0,256,256);
  var dx=mouse.x-mouse.px,dy=mouse.y-mouse.py,speed=Math.hypot(dx,dy);
  if(speed>0.0004){var steps=Math.min(24,Math.ceil(speed*220));
   for(var i=0;i<steps;i++){var t=i/steps,x=(mouse.px+dx*t)*256,y=(1-(mouse.py+dy*t))*256;
-   var rad=14+Math.min(30,speed*260);
+   var rad=26+Math.min(46,speed*420);
    var g=fx.createRadialGradient(x,y,0,x,y,rad);
-   g.addColorStop(0,"rgba(255,255,255,0.55)");g.addColorStop(1,"rgba(255,255,255,0)");
+   g.addColorStop(0,"rgba(255,255,255,0.9)");g.addColorStop(1,"rgba(255,255,255,0)");
    fx.fillStyle=g;fx.beginPath();fx.arc(x,y,rad,0,7);fx.fill();}}
  mouse.px=mouse.x;mouse.py=mouse.y;
  gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,fluidTex);

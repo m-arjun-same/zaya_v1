@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Mona+Sans:ital,wght@0,400;0,600;0,800;0,900;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div id="loader"><b>Zaya — Sydney</b></div>
@@ -127,8 +127,8 @@
 
 <section class="hall">
 <div class="hall-head">
-<h2 class="h-mix">Booth <span class="ser">hall</span></h2>
-<p>Fourteen VIP booths around the floor. Tap a booth to enquire on WhatsApp — packages and availability confirmed direct, nothing invented here.</p>
+<h2 class="h-mix">Party <span class="ser">hall of fame</span></h2>
+<p>The floor, the booths, the bottles — every Saturday at ZAYA. Tap a moment, book the night.</p>
 </div>
 <div class="booths" id="booths"></div>
 <div class="hall-foot">
@@ -226,11 +226,11 @@
 </footer>
 
 <script>
-(function(){var imgs=["assets/booth.webp","assets/bottle.webp","assets/hero.webp","assets/dance.webp"],h="";
-for(var i=1;i<=14;i++){var n=String(i).padStart(2,"0");
-h+="<a class='booth' target='_blank' rel='noopener' href='https://wa.me/61470528741?text="+encodeURIComponent("Hi ZAYA, booth "+n+" enquiry for this Saturday")+"'>"
-+"<span class='num'>"+n+"</span><img src='"+imgs[i%4]+"' alt='Booth "+n+"' loading='lazy'>"
-+"<span class='lab'>Booth <b>"+n+"</b></span></a>";}
+(function(){var moments=[["party-1","The booths"],["party-2","The DJ"],["party-3","Birthdays"],["party-4","The floor"],["hero-crowd","Grand opening"],["booth","VIP"],["hero-bottle","Bottles"],["dance","Afro House"],["hero","The room"],["bottle","Bottle service"],["party-4","Lasers"],["party-1","Sparklers"],["party-3","Confetti"],["party-2","Peak hour"],["hero-crowd","Hands up"],["dance","Euro anthems"]];var h="";
+for(var i=1;i<=16;i++){var n=String(i).padStart(2,"0");
+h+="<a class='booth' target='_blank' rel='noopener' href='https://wa.me/61470528741?text="+encodeURIComponent("Hi ZAYA, tickets and tables for this Saturday please")+"'>"
++"<img src='assets/"+moments[i-1][0]+".webp' alt='"+moments[i-1][1]+"' loading='lazy'>"
++"<span class='lab'>"+moments[i-1][1]+" <b>Sat</b></span></a>";}
 document.getElementById("booths").innerHTML=h;
 var words=["Afro House","House","Ibiza-inspired","Euro Anthems","VIP Tables","Bottle Service","Birthdays","Saturdays Only"],m="";
 for(var r=0;r<2;r++)words.forEach(function(w){m+="<span>"+w+"</span><i>✦</i>";});
@@ -239,6 +239,6 @@ document.getElementById("mq1").innerHTML=m;})();
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
