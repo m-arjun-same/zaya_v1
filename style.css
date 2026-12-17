@@ -636,3 +636,20 @@ html,body{overflow-x:clip}
 .cap.micro{font-size:14px}
 .booth .lab{font-size:16px}
 .cal-dow span,.bk-rows span,.bk-qty>span{font-size:13px}
+
+/* doors = reference composition */
+.doors{min-height:108vh;background:#F4F4ED;overflow:hidden;padding:14vh 0 10vh}
+.doors .side{position:absolute;bottom:0;object-fit:contain;z-index:1}
+.doors .side.l{left:-1vw;width:19vw;max-height:104vh}
+.doors .side.r{right:-3vw;width:21vw;max-height:62vh}
+.doors-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr 1fr;gap:6vw;max-width:none;margin:0;padding-left:21vw}
+.door h2{font-size:7.2vw;line-height:.92;text-transform:uppercase;white-space:nowrap}
+.door h2 .ser{display:block;font-size:.72em;text-transform:none;color:#606558}
+.door .script{display:block;color:var(--lime);font-size:44px;transform:rotate(-4deg);margin:2.2vh 0 1vh}
+.door p{max-width:24vw;font-size:17px;line-height:1.5;margin:2.4vh 0}
+.door:first-child{text-align:left}
+.arrow-btn{width:68px;height:68px;border-radius:12px;background:var(--lime);display:inline-grid;place-items:center;font-size:26px;color:#111}
+@media(max-width:760px){.doors-grid{grid-template-columns:1fr;padding-left:38vw}.door h2{font-size:11vw}.door p{max-width:56vw}.doors .side.l{width:36vw}.doors .side.r{width:40vw}}
+.door.reveal{opacity:1!important;transform:none!important}
+.door h2{color:#282C20}
+.door .script{position:static}
