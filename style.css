@@ -242,3 +242,6 @@ body.hdr-dark .wordmark,body.hdr-dark .mono{color:var(--cream)}
 body.hdr-dark #menuBtn{border-color:var(--cream)}
 body.hdr-dark #menuBtn i{background:var(--cream)}
 body.menu-open .wordmark,body.menu-open .mono{color:var(--cream)}
+
+.hero-photo.dj{top:9vh;right:3vw;width:min(30vw,420px);aspect-ratio:auto}
+@media(max-width:820px){.hero-photo.dj{display:block;width:52vw;top:11vh;right:-6vw;opacity:.92}}
