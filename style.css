@@ -1,6 +1,6 @@
 :root{
---lime:#CFFF00;--cream:#F2F3EC;--sage:#D8DED2;--sage2:#9AA48C;--olive:#232B18;--black:#0E0E0E;
---serif:"Cormorant Garamond",serif;--grot:"Archivo",sans-serif;--cond:"Oswald",sans-serif;--script:"Caveat",cursive;
+--lime:#D1FF00;--cream:#F5F5F0;--sage:#D8DED2;--sage2:#9AA48C;--olive:#232B18;--black:#0E0E0E;
+--serif:"Playfair Display",serif;--grot:"Mona Sans",sans-serif;--cond:"Mona Sans",sans-serif;--script:"Caveat",cursive;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:auto}
@@ -245,3 +245,23 @@ body.menu-open .wordmark,body.menu-open .mono{color:var(--cream)}
 
 .hero-photo.dj{top:9vh;right:3vw;width:min(30vw,420px);aspect-ratio:auto}
 @media(max-width:820px){.hero-photo.dj{display:block;width:52vw;top:11vh;right:-6vw;opacity:.92}}
+
+/* exact hero grammar */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero{justify-content:flex-end}
+.hero-bust{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:min(94svh,1080px);width:auto;max-width:none;z-index:1;pointer-events:none}
+.liquid{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);width:min(74vw,1020px);height:16.5vh;min-height:96px;z-index:3;overflow:hidden;border-radius:50% 46% 52% 48%/62% 58% 42% 38%;box-shadow:0 18px 50px rgba(35,43,24,.18);pointer-events:none}
+.liquid-in{position:absolute;inset:-12% 0;background:url(assets/hero-crowd.webp) center 38%/cover;filter:saturate(1.15)}
+.liquid b{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-family:var(--cond);font-weight:800;letter-spacing:.34em;font-size:10px;color:var(--lime);white-space:nowrap}
+.hero-meta{position:absolute;top:104px;left:5vw;right:5vw;z-index:4}
+.hero-sub{z-index:4;align-items:flex-end}
+.hero-sub .ticket{order:1}
+.hero-sub p{order:2;text-align:right;margin-left:auto}
+.hero-script{position:absolute;right:6vw;bottom:24vh;z-index:4;transform:rotate(-6deg);font-size:clamp(40px,5.4vw,84px)}
+@media(max-width:820px){
+.hero-bust{height:82svh}
+.liquid{width:92vw;height:13vh;top:34%}
+.hero-meta{top:96px}
+.hero-sub p{display:none}
+.hero-script{bottom:30vh;right:4vw}
+}
