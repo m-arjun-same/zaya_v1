@@ -602,3 +602,24 @@ repeating-radial-gradient(ellipse 60% 42% at 82% 24%,transparent 0 60px,currentC
 @media(max-width:760px){.msg-core{max-width:78vw}.doors-grid{max-width:86vw}.fan figure{width:44vw}.story-manifesto h2{font-size:9.5vw}}
 
 html,body{overflow-x:clip}
+
+/* === reference re-watch fixes === */
+.hero-script{display:none}
+.hero-sub{max-width:300px;font-size:15px}
+.ticket{width:140px;min-height:265px}
+.hero-meta{opacity:.75}
+.message .mp{display:none}
+.msg-core img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hall-head{display:grid;grid-template-columns:1fr 1fr;align-items:start;text-align:left;padding:10vh 20px 30vh}
+.hall-head h2{text-align:left;font-size:4.6vw}
+.hall-head p{max-width:24vw;font-size:17px;line-height:1.45}
+.store-head{text-align:left;max-width:34vw;margin-left:8vw}
+.store-head h2{font-size:5.2vw}
+.partners h2{text-align:left;margin-left:1.2vw;font-size:4.6vw}
+.socials{background:linear-gradient(180deg,var(--cream) 55%,rgba(210,255,0,.55) 100%)}
+.foot-marquee{position:relative;z-index:1}
+.foot-figure{position:relative;z-index:2}
+#loader b{font-size:11px;letter-spacing:.22em;text-transform:uppercase;position:absolute;bottom:6vh;left:50%;transform:translateX(-50%)}
+@media(max-width:760px){.hall-head{grid-template-columns:1fr;padding-bottom:12vh}.hall-head p{max-width:86vw}.store-head{max-width:88vw;margin-left:20px}}
+
+.hero-bust{display:none}
