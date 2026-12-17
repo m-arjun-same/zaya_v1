@@ -525,3 +525,24 @@ header{padding:20px}
 .booth,.spaces-grid figure,.cal-day.sat{will-change:transform}
 h1,h2{will-change:transform}
 @media(prefers-reduced-motion:reduce){.rv,.rv-img,.rv-img img{transition:none;opacity:1;transform:none;clip-path:none}}
+
+/* story — manifesto + scattered collage, bg dark→sage→cream (reference video) */
+.story{background:#282C20;color:#F4F4ED;overflow:hidden;position:relative}
+.story::before{content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;
+background:repeating-radial-gradient(ellipse 60% 42% at 28% 62%,transparent 0 46px,rgba(244,244,237,.5) 47px 48px,transparent 49px 96px),
+repeating-radial-gradient(ellipse 52% 38% at 78% 30%,transparent 0 52px,rgba(244,244,237,.45) 53px 54px,transparent 55px 108px)}
+.story-track{display:flex;align-items:stretch;height:100vh;width:max-content;will-change:transform;position:relative}
+.story-manifesto{width:100vw;flex:none;display:flex;align-items:center;justify-content:center;padding:0 4vw}
+.story-manifesto h2{font-size:6.4vw;line-height:.98;text-transform:uppercase;font-weight:900;text-align:center;letter-spacing:-.01em}
+.story-manifesto .ser{font-family:'Playfair Display',serif;font-style:italic;text-transform:none;font-weight:600}
+.story-manifesto .lime{color:#B2C73A}
+.story-field{position:relative;width:160vw;flex:none;height:100vh}
+.sf{position:absolute;margin:0}
+.sf figcaption{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;opacity:.75}
+.sf img{width:100%;display:block;object-fit:cover;aspect-ratio:4/5}
+.sf.bw img{filter:grayscale(1) contrast(1.05)}
+.sf-quote{position:absolute;font-family:'Playfair Display',serif;font-size:clamp(19px,1.7vw,30px);line-height:1.25}
+.sf-quote .script{display:block;color:#B2C73A;font-size:34px;margin-top:10px}
+.sf-chip{position:absolute;border:1px solid currentColor;border-radius:8px;padding:8px 16px;font-weight:900;font-size:20px}
+.sf-chip span{font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+@media(max-width:760px){.story-manifesto h2{font-size:10.5vw}.story-field{width:340vw}}

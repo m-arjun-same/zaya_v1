@@ -412,3 +412,19 @@ if(matchMedia("(pointer:fine)").matches){
  });
 }
 })();
+
+/* story scrub — horizontal + bg dark→sage→cream */
+(function(){
+var sec=document.getElementById("story");if(!sec||!window.gsap||!window.ScrollTrigger)return;
+var track=sec.querySelector(".story-track");
+gsap.to(track,{x:function(){return -(track.scrollWidth-innerWidth)},ease:"none",
+ scrollTrigger:{trigger:sec,start:"top top",end:function(){return "+="+(track.scrollWidth-innerWidth)},
+ pin:true,scrub:1,invalidateOnRefresh:true,
+ onUpdate:function(self){var p=self.progress;
+  var c1=[40,44,32],c2=[150,156,138],c3=[244,244,237],c;
+  if(p<.5){var t=p*2;c=c1.map(function(v,i){return Math.round(v+(c2[i]-v)*t)})}
+  else{var t2=(p-.5)*2;c=c2.map(function(v,i){return Math.round(v+(c3[i]-v)*t2)})}
+  sec.style.background="rgb("+c.join(",")+")";
+  sec.style.color=p>.62?"#282C20":"#F4F4ED";
+ }}});
+})();
