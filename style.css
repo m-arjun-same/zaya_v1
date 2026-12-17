@@ -491,3 +491,23 @@ header{padding:20px}
 .bk-alt{display:block;text-align:center;margin-top:16px;font-weight:800;text-transform:uppercase;font-size:13px;color:var(--lime)}
 .bk-fine{margin-top:18px;color:var(--sage2);font-size:14px;line-height:1.5}
 @media(max-width:900px){.booking{grid-template-columns:1fr}.book-panel{position:static}}
+
+/* venue page */
+.venue-spaces{background:var(--black);color:var(--cream);padding:14vh 20px}
+.venue-spaces h2{font-size:clamp(44px,5.2vw,100px);line-height:.86;margin:16px 0 6vh}
+.venue-spaces h2 .ser{color:var(--serdark)}
+.spaces-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.spaces-grid figure{border:1px solid #3B3C38;border-radius:16px;overflow:hidden;background:#141414}
+.spaces-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:.5s cubic-bezier(.22,1,.36,1)}
+.spaces-grid figure:hover img{transform:scale(1.06)}
+.spaces-grid figcaption{padding:18px 20px 22px}
+.spaces-grid figcaption b{display:block;text-transform:uppercase;font-size:20px}
+.spaces-grid figcaption span{color:var(--sage);font-size:15px}
+.venue-cta{text-align:center;margin-top:9vh}
+.venue-cta p{font-size:22px;margin-bottom:28px}
+.venue-cta .pill{margin:0 6px 12px}
+.pill.ghost{background:transparent;color:var(--cream);border:1.5px solid var(--cream)}
+@media(max-width:900px){.spaces-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.spaces-grid{grid-template-columns:1fr}}
+
+#venueCarousel .clc-top{display:none}
