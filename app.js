@@ -331,3 +331,46 @@ resize();addEventListener("resize",resize);
  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
 })(performance.now());
 })();
+
+/* booking calendar */
+(function(){
+var grid=document.getElementById("calGrid"); if(!grid)return;
+var months=[{y:2026,m:11},{y:2027,m:0},{y:2027,m:1}],mi=0;
+var sel=new Date(2026,11,19),type="Entry tickets",qty=2;
+var names=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function isGrand(d){return d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===19}
+function fmt(d){return d.toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"short",year:"numeric"})}
+function render(){
+ var Y=months[mi].y,M=months[mi].m;
+ document.getElementById("calTitle").innerHTML=names[M]+' <span class="ser">'+Y+'</span>';
+ document.getElementById("calPrev").disabled=mi===0;
+ document.getElementById("calNext").disabled=mi===months.length-1;
+ var first=new Date(Y,M,1),start=(first.getDay()+6)%7,days=new Date(Y,M+1,0).getDate(),h="";
+ for(var i=0;i<start;i++)h+='<div class="cal-day" style="border:none"></div>';
+ for(var d=1;d<=days;d++){var dt=new Date(Y,M,d),sat=dt.getDay()===6&&dt>=new Date(2026,11,19);
+  var cls="cal-day"+(sat?" sat":"")+(sat&&dt.getTime()===sel.getTime()?" sel":"")+(isGrand(dt)?" sold":"");
+  var tag=sat?(isGrand(dt)?"Sold out":"ZAYA"):"";
+  h+='<button class="'+cls+'" '+(sat?'data-day="'+d+'"':"disabled")+'>'+d+(tag?"<small>"+tag+"</small>":"")+"</button>";}
+ grid.innerHTML=h;
+ grid.querySelectorAll("[data-day]").forEach(function(b){
+  b.onclick=function(){sel=new Date(Y,M,+b.dataset.day);render();panel()};});
+}
+function panel(){
+ document.getElementById("bkDate").textContent=fmt(sel);
+ document.getElementById("bkEvent").textContent=isGrand(sel)?"Grand opening":"Saturday at ZAYA";
+ document.getElementById("bkStatus").textContent=isGrand(sel)?"Sold out on Eventbrite":"On sale";
+ document.getElementById("bkPrice").textContent=isGrand(sel)?"$43.66":"$33.08";
+ var name=document.getElementById("bkName").value.trim();
+ var msg="Hi ZAYA, I'd like to book: "+type+" — "+fmt(sel)+", 10 PM–3 AM, "+qty+" guests"+(name?". Name: "+name:"")+". Please confirm availability.";
+ document.getElementById("bkGo").href="https://wa.me/61470528741?text="+encodeURIComponent(msg);
+}
+document.getElementById("calPrev").onclick=function(){if(mi>0){mi--;render()}};
+document.getElementById("calNext").onclick=function(){if(mi<months.length-1){mi++;render()}};
+document.querySelectorAll("#bkTypes button").forEach(function(b){
+ b.onclick=function(){document.querySelectorAll("#bkTypes button").forEach(function(x){x.classList.remove("on")});
+ b.classList.add("on");type=b.dataset.type;panel()};});
+document.getElementById("qMinus").onclick=function(){qty=Math.max(1,qty-1);document.getElementById("qVal").textContent=qty;panel()};
+document.getElementById("qPlus").onclick=function(){qty=Math.min(30,qty+1);document.getElementById("qVal").textContent=qty;panel()};
+document.getElementById("bkName").addEventListener("input",panel);
+render();panel();
+})();

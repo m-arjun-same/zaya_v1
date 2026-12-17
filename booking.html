@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Tickets — ZAYA Sydney</title><!--x-->Saturdays — ZAYA Sydney</title>
+<meta name="description" content="Every Saturday 10 PM – 3 AM at 36 Bayswater Rd, Potts Point. Grand opening 19 Dec 2026. Tickets, countdown, calendar.">
+<meta property="og:title" content="ZAYA Sydney — Saturdays Only">
+<meta property="og:description" content="Sydney's No.1 Saturday destination. 36 Bayswater Rd, Potts Point. Every Saturday 10 PM – 3 AM.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://m-arjun-same.github.io/zaya_v1/assets/hero.webp">
+<meta property="og:url" content="https://m-arjun-same.github.io/zaya_v1/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Mona+Sans:ital,wght@0,400;0,600;0,800;0,900;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body class="dark">
+<div id="loader"><b>Zaya — Sydney</b></div>
+<div id="wipe"><b>ZAYA</b></div>
+
+<header>
+<a class="wordmark" href="index.html" data-wipe><span class="s">Sydney</span><br><span class="g">Zaya</span></a>
+<div class="mono">z.</div>
+<div class="hright">
+<a class="pill" href="https://wa.me/61470528741?text=Hi%20ZAYA%2C%20tickets%20for%20this%20Saturday%20please" target="_blank" rel="noopener">Tickets ↗</a>
+<button id="menuBtn" aria-label="Menu"><i></i><i></i></button>
+</div>
+</header>
+
+<nav id="menu">
+<svg class="contours" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100"><g fill="none" stroke="#F2F3EC" stroke-width=".25"><circle cx="85" cy="10" r="18"/><circle cx="85" cy="10" r="30"/><circle cx="85" cy="10" r="44"/><circle cx="10" cy="95" r="22"/><circle cx="10" cy="95" r="38"/></g></svg>
+<div class="menu-grid">
+<div class="menu-photo"><img id="menuImg" src="assets/hero.webp" alt="ZAYA dancefloor"></div>
+<div>
+<div class="menu-links">
+<a href="index.html" data-wipe data-img="assets/hero.webp" >Home</a>
+<a href="saturdays.html" data-wipe data-img="assets/dance.webp" ><span class="ser">the</span> Saturdays</a>
+<a href="inside.html" data-wipe data-img="assets/booth.webp"><span class="ser">inside</span> Zaya</a>
+<a href="booking.html" data-wipe data-img="assets/party-3.webp"><span class="ser">book</span> Tickets</a>
+</div>
+<div class="menu-foot">
+<a href="https://wa.me/61470528741" target="_blank" rel="noopener">WhatsApp</a>
+<a href="https://instagram.com/zayasydney" target="_blank" rel="noopener">Instagram</a>
+<a href="https://tiktok.com/@Zayasydney" target="_blank" rel="noopener">TikTok</a>
+<a href="mailto:info@zayasydney.com">Email</a>
+</div>
+</div>
+</div>
+</nav>
+
+<main>
+<section class="page-hero">
+<span class="script">book</span>
+<h1 class="h-mix">Tick<span class="ser">ets</span></h1>
+<div class="meta-row"><span>Every Saturday</span><span>10 PM — 3 AM</span><span>36 Bayswater Rd, Potts Point</span><span>18+</span></div>
+</section>
+
+<section class="booking">
+<div class="cal-wrap">
+<div class="cal-head">
+<button id="calPrev" aria-label="Previous month">←</button>
+<h2 id="calTitle" class="h-mix">December <span class="ser">2026</span></h2>
+<button id="calNext" aria-label="Next month">→</button>
+</div>
+<div class="cal-dow"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+<div class="cal-grid" id="calGrid"></div>
+<p class="cal-note">ZAYA opens Saturdays only. Pick a Saturday — details and booking update instantly.</p>
+</div>
+
+<aside class="book-panel">
+<div class="micro" style="color:var(--lime)">Your Saturday</div>
+<h3 id="bkDate">Saturday 19 Dec 2026</h3>
+<div class="bk-rows">
+<div><span>Event</span><b id="bkEvent">Grand opening</b></div>
+<div><span>Time</span><b>10 PM — 3 AM</b></div>
+<div><span>Venue</span><b>36 Bayswater Rd, Potts Point NSW 2011</b></div>
+<div><span>Status</span><b id="bkStatus">Sold out on Eventbrite</b></div>
+<div><span>Entry from</span><b id="bkPrice">$43.66</b></div>
+</div>
+<div class="bk-types" id="bkTypes">
+<button data-type="Entry tickets" class="on">Entry</button>
+<button data-type="VIP table / booth">VIP table</button>
+<button data-type="Birthday package">Birthday</button>
+</div>
+<div class="bk-qty">
+<span>Guests</span>
+<div><button id="qMinus" aria-label="Fewer guests">−</button><b id="qVal">2</b><button id="qPlus" aria-label="More guests">+</button></div>
+</div>
+<input id="bkName" type="text" placeholder="Your name" autocomplete="name">
+<a class="pill bk-go" id="bkGo" href="#" target="_blank" rel="noopener">Book on WhatsApp ↗</a>
+<a class="bk-alt" href="https://www.eventbrite.com.au" target="_blank" rel="noopener">Also on Eventbrite — search Zaya Sydney ↗</a>
+<p class="bk-fine">18+ only. Grand opening door note: early arrival, capacity permitting. Table and birthday packages confirmed direct — no invented prices.</p>
+</aside>
+</section>
+
+<section class="socials dark-sec">
+<h2 class="h-mix">What's up <span class="ser">on socials</span></h2>
+<div class="fan">
+<figure><img src="assets/party-1.webp" alt=""></figure>
+<figure><img src="assets/party-2.webp" alt=""></figure>
+<figure><img src="assets/party-3.webp" alt=""></figure>
+<figure><img src="assets/party-4.webp" alt=""></figure>
+<figure><img src="assets/hero-crowd.webp" alt=""></figure>
+<figure><img src="assets/booth.webp" alt=""></figure>
+<figure><img src="assets/hero.webp" alt=""></figure>
+</div>
+<div class="soc-links">
+<a href="https://instagram.com/zayasydney" target="_blank" rel="noopener">Instagram ↗</a>
+<a href="https://tiktok.com/@Zayasydney" target="_blank" rel="noopener">TikTok ↗</a>
+<a href="https://wa.me/61470528741" target="_blank" rel="noopener">WhatsApp ↗</a>
+<a href="mailto:info@zayasydney.com">Email ↗</a>
+</div>
+</section>
+</main>
+<footer>
+<div class="foot-panel">
+<span class="script">always saturdays.</span>
+<h2 class="h-mix">Za<span class="ser">ya</span> Sydney</h2>
+<div class="foot-cols">
+<div><h4>Pages</h4>
+<a href="index.html" data-wipe>Home</a>
+<a href="saturdays.html" data-wipe>Saturdays</a>
+<a href="inside.html" data-wipe>Inside Zaya</a>
+<a class="lime-link" href="https://wa.me/61470528741" target="_blank" rel="noopener">Tickets ↗</a></div>
+<div><h4>Visit</h4>
+<a href="https://maps.google.com/?q=36+Bayswater+Rd+Potts+Point+NSW+2011" target="_blank" rel="noopener">36 Bayswater Rd ↗</a>
+<a>Potts Point NSW 2011</a>
+<a>Sat 10 PM — 3 AM</a>
+<a>18+</a></div>
+<div><h4>Follow</h4>
+<a href="https://instagram.com/zayasydney" target="_blank" rel="noopener">Instagram ↗</a>
+<a href="https://tiktok.com/@Zayasydney" target="_blank" rel="noopener">TikTok ↗</a>
+<a href="mailto:info@zayasydney.com">info@zayasydney.com</a>
+<a href="tel:+61470528741">+61 470 528 741</a></div>
+</div>
+<img class="foot-figure" src="assets/hero-dj.png" alt="">
+<a class="pill foot-biz" href="mailto:info@zayasydney.com">Business enquiries ↗</a>
+<div class="foot-marquee"><div class="fmtrack">ZAYA ✦ SATURDAYS ONLY ✦ POTTS POINT ✦ 10 PM — 3 AM ✦ ZAYA ✦ SATURDAYS ONLY ✦ POTTS POINT ✦ 10 PM — 3 AM ✦&nbsp;</div></div>
+<div class="foot-base"><span>© 2026 ZAYA Sydney</span><span>Sample concept — photos illustrative</span></div>
+</div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="app.js?v=9"></script>
+</body>
+</html>
