@@ -511,3 +511,17 @@ header{padding:20px}
 @media(max-width:560px){.spaces-grid{grid-template-columns:1fr}}
 
 #venueCarousel .clc-top{display:none}
+
+/* motion layer — all pages */
+#scrollbar{position:fixed;top:0;left:0;height:4px;background:var(--lime);width:0;z-index:200}
+.rv{opacity:0;transform:translateY(46px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+.rv-img{clip-path:inset(12% 6% 12% 6% round 16px);transition:clip-path 1.1s cubic-bezier(.76,0,.24,1)}
+.rv-img.in{clip-path:inset(0 0 0 0 round 16px)}
+.rv-img img{transform:scale(1.18);transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+.rv-img.in img{transform:scale(1)}
+.pill,.menu-btn,.store-pill{transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s}
+.pill:hover{transform:translateY(-3px) scale(1.03)}
+.booth,.spaces-grid figure,.cal-day.sat{will-change:transform}
+h1,h2{will-change:transform}
+@media(prefers-reduced-motion:reduce){.rv,.rv-img,.rv-img img{transition:none;opacity:1;transform:none;clip-path:none}}

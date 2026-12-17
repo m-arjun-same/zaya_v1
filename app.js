@@ -378,3 +378,37 @@ document.getElementById("qPlus").onclick=function(){qty=Math.min(30,qty+1);docum
 document.getElementById("bkName").addEventListener("input",panel);
 render();panel();
 })();
+
+/* motion layer — reveal, clip, parallax, progress, magnetic */
+(function(){
+var bar=document.createElement("div");bar.id="scrollbar";document.body.appendChild(bar);
+addEventListener("scroll",function(){
+ var h=document.documentElement;
+ bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+},{passive:true});
+var targets=document.querySelectorAll("section h1,section h2,.manifesto p,.cal-wrap,.book-panel,.venue-cta,.soc-links,.meta-row,.bk-types,.spaces-grid figure");
+targets.forEach(function(el,i){el.classList.add("rv");el.style.transitionDelay=(i%4)*70+"ms"});
+document.querySelectorAll("figure,.bridge,.collage figure,.fan figure").forEach(function(el){el.classList.add("rv-img")});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+ if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".rv,.rv-img").forEach(function(el){io.observe(el)});
+/* parallax on big images */
+var px=[].slice.call(document.querySelectorAll(".bridge img,.collage img,.spaces-grid img"));
+if(px.length&&matchMedia("(pointer:fine)").matches){
+ var tick=false;
+ addEventListener("scroll",function(){if(tick)return;tick=true;
+  requestAnimationFrame(function(){tick=false;
+   px.forEach(function(img){var r=img.parentElement.getBoundingClientRect();
+    if(r.bottom<0||r.top>innerHeight)return;
+    var p=(r.top+r.height/2-innerHeight/2)/innerHeight;
+    img.style.translate="0 "+(p*-26)+"px"})})},{passive:true});
+}
+/* magnetic pills */
+if(matchMedia("(pointer:fine)").matches){
+ document.querySelectorAll(".pill,.menu-btn").forEach(function(el){
+  el.addEventListener("mousemove",function(e){var r=el.getBoundingClientRect();
+   el.style.transform="translate("+((e.clientX-r.left-r.width/2)*.18)+"px,"+((e.clientY-r.top-r.height/2)*.28)+"px)"});
+  el.addEventListener("mouseleave",function(){el.style.transform=""});
+ });
+}
+})();
