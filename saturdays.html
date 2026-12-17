@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Mona+Sans:ital,wght@0,400;0,600;0,800;0,900;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body class="dark">
 <div id="loader"><b>Zaya — Sydney</b></div>
@@ -54,6 +54,15 @@
 <h1 class="h-mix">Satur<span class="ser">days</span></h1>
 <div class="meta-row"><span>Every Saturday</span><span>10 PM — 3 AM</span><span>36 Bayswater Rd, Potts Point</span><span>18+</span></div>
 </section>
+<div class="ticket-strip">
+<button class="ts-btn" id="tsPrev" aria-label="Previous Saturday">←</button>
+<div class="ts-mid"><div class="micro" style="color:var(--lime)">Saturday</div><div class="ts-date" id="tsDate">—</div></div>
+<button class="ts-btn" id="tsNext" aria-label="Next Saturday">→</button>
+</div>
+<section class="statement dark-st">
+<h2 class="h-mix">I'm a <span class="ser">Saturday</span> person. I'm not interested in <span class="ser">Friday.</span></h2>
+</section>
+<section class="bignum"><div class="bignum-in"><b id="bigNum">14</b><span class="micro">VIP booths — every Saturday</span></div></section>
 <section class="page-intro">
 <p>One night a week. <span class="ser">Grand opening</span> Saturday 19 Dec 2026 at the new Potts Point room — then every Saturday, Afro House to Euro anthems.</p>
 <img src="assets/hero.webp" alt="ZAYA main room">
@@ -78,6 +87,44 @@
 <section class="rows">
 <div class="micro" style="margin-bottom:10px;color:var(--lime)">Upcoming Saturdays</div>
 <div id="satRows"></div>
+</section>
+<section class="seasons">
+<div class="micro" style="color:var(--lime)">The season</div>
+<div class="season-rows" id="seasonRows"></div>
+</section>
+<section class="bwcollage">
+<figure><img src="assets/dance.webp" alt=""><figcaption>Afro House</figcaption></figure>
+<figure><img src="assets/hero.webp" alt=""><figcaption>House</figcaption></figure>
+<figure><img src="assets/booth.webp" alt=""><figcaption>Ibiza-inspired</figcaption></figure>
+<figure><img src="assets/bottle.webp" alt=""><figcaption>Euro anthems</figcaption></figure>
+</section>
+<section class="laurels">
+<div class="micro" style="color:var(--lime)">On rotation</div>
+<ul>
+<li><span class="laurel">❦</span> Afro House <b>Weekly</b></li>
+<li><span class="laurel">❦</span> House <b>Weekly</b></li>
+<li><span class="laurel">❦</span> Ibiza-inspired anthems <b>Weekly</b></li>
+<li><span class="laurel">❦</span> Euro anthems <b>Weekly</b></li>
+</ul>
+</section>
+<section class="venue-card">
+<div class="vc-head"><h2 class="h-mix">The <span class="ser">room</span></h2>
+<div class="vc-nav"><button id="vcPrev" aria-label="Previous booth">←</button><span id="vcLabel">Booth 01 / 14</span><button id="vcNext" aria-label="Next booth">→</button></div></div>
+<svg class="floorplan" viewBox="0 0 600 340" aria-hidden="true">
+<rect x="30" y="30" width="540" height="280" rx="18" fill="none" stroke="#3B3C38" stroke-width="2"/>
+<rect x="230" y="30" width="140" height="54" fill="none" stroke="#D2FF00" stroke-width="2"/>
+<text x="300" y="63" text-anchor="middle" fill="#D2FF00" font-size="13" letter-spacing="3">DJ</text>
+<g id="vcBooths"></g>
+<text x="300" y="205" text-anchor="middle" fill="#606558" font-size="13" letter-spacing="4">DANCEFLOOR</text>
+<text x="300" y="292" text-anchor="middle" fill="#606558" font-size="11" letter-spacing="3">36 BAYSWATER RD — POTTS POINT</text>
+</svg>
+<div class="vc-stats"><div><b>14</b><span>Booths</span></div><div><b>10–3</b><span>Every Saturday</span></div><div><b>18+</b><span>Only</span></div></div>
+</section>
+<section class="schedule">
+<div class="micro" style="color:var(--lime)">Saturday, hour by hour</div>
+<a class="sched-row" href="https://wa.me/61470528741" target="_blank" rel="noopener"><span>10 PM</span><b>Doors</b><i>↗</i></a>
+<a class="sched-row" href="https://wa.me/61470528741" target="_blank" rel="noopener"><span>All night</span><b>Afro House → Euro anthems</b><i>↗</i></a>
+<a class="sched-row" href="https://wa.me/61470528741" target="_blank" rel="noopener"><span>3 AM</span><b>Close</b><i>↗</i></a>
 </section>
 <section class="socials dark-sec">
 <h2 class="h-mix">What's up <span class="ser">on socials</span></h2>
@@ -124,6 +171,6 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

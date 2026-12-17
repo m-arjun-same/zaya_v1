@@ -168,3 +168,47 @@ liq.style.top=(cy*100)+"%";
 liq.style.transform="translate(-50%,-50%) rotate("+rot.toFixed(2)+"deg)";
 liq.style.borderRadius=(50+Math.sin(cy*22)*4)+"% "+(46+Math.cos(cy*19)*4)+"% "+(52+Math.sin(cy*17)*4)+"% "+(48+Math.cos(cy*23)*4)+"%/62% 58% 42% 38%";
 requestAnimationFrame(tick);})();})();
+
+/* missing-sections behaviour */
+(function(){
+var mq2=document.getElementById("mq2");
+if(mq2){var words=["Afro House","House","Ibiza-inspired","Euro anthems","VIP booths","Bottle service","Birthdays","Saturdays only"];
+var html=words.map(function(w,i){return i%2?'<span class="ser">'+w+'</span>':"<span>"+w+"</span>"}).join("");
+mq2.innerHTML=html+html;
+gsap.to(mq2,{xPercent:-50,ease:"none",duration:26,repeat:-1});}
+var bn=document.getElementById("bigNum");
+if(bn){gsap.fromTo(bn,{scale:.45},{scale:1.9,ease:"none",
+scrollTrigger:{trigger:".bignum",start:"top top",end:"+=150%",scrub:1,pin:true}});}
+/* saturday strip + seasons */
+function nextSats(n){var out=[],d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));
+for(var i=0;i<n;i++){out.push(new Date(d));d.setDate(d.getDate()+7)}return out}
+var sats=nextSats(6),idx=0,ts=document.getElementById("tsDate");
+function fmt(d){return d.toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"}).toUpperCase()}
+if(ts){ts.textContent=fmt(sats[0]);
+document.getElementById("tsPrev").onclick=function(){idx=(idx+5)%6;ts.textContent=fmt(sats[idx])};
+document.getElementById("tsNext").onclick=function(){idx=(idx+1)%6;ts.textContent=fmt(sats[idx])};}
+var sr=document.getElementById("seasonRows");
+if(sr){sr.innerHTML=sats.map(function(d,i){
+var label=(d.getDate()===19&&d.getMonth()===11)?"Grand opening":(i===0?"Next Saturday":"Saturday");
+return '<div class="season-row"><span>'+fmt(d)+'</span><span>'+label+'</span><b>10 PM — 3 AM</b></div>'}).join("");}
+/* venue booth cycle */
+var g=document.getElementById("vcBooths"),lab=document.getElementById("vcLabel"),cur=0;
+if(g){var NS="http://www.w3.org/2000/svg",rects=[];
+for(var i=0;i<14;i++){var r=document.createElementNS(NS,"rect");
+var top=i<7,x=top?60+i*72:60+(i-7)*72,y=top?104:238;
+r.setAttribute("x",x);r.setAttribute("y",y);r.setAttribute("width",56);r.setAttribute("height",34);
+r.setAttribute("rx",8);r.setAttribute("fill","none");r.setAttribute("stroke","#606558");r.setAttribute("stroke-width","1.5");
+g.appendChild(r);rects.push(r);}
+function paint(){rects.forEach(function(r,i){var on=i===cur;
+r.setAttribute("stroke",on?"#D2FF00":"#606558");r.setAttribute("fill",on?"rgba(210,255,0,.16)":"none")});
+lab.textContent="Booth "+String(cur+1).padStart(2,"0")+" / 14"}
+paint();
+document.getElementById("vcPrev").onclick=function(){cur=(cur+13)%14;paint()};
+document.getElementById("vcNext").onclick=function(){cur=(cur+1)%14;paint()};}
+/* store parallax */
+document.querySelectorAll(".store-photos .sp").forEach(function(el,i){
+gsap.to(el,{y:(i-1)*-46,ease:"none",scrollTrigger:{trigger:".store",start:"top bottom",end:"bottom top",scrub:1}});});
+})();
+(function(){var m=document.getElementById("mq1");
+if(m&&!m.innerHTML){var t="";for(var i=0;i<8;i++)t+="<span>ZAYA — Saturdays only ✦ 10 PM — 3 AM ✦ Potts Point ✦&nbsp;</span>";
+m.innerHTML=t;if(window.gsap)gsap.to(m,{xPercent:-50,ease:"none",duration:30,repeat:-1});}})();
