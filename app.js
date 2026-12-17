@@ -135,7 +135,7 @@ if(ns)ns.textContent=target.toLocaleDateString("en-AU",{weekday:"short",day:"num
 
 /* saturdays rows (next 6) */
 var rowsEl=document.getElementById("satRows");
-if(rowsEl){var imgs=["assets/hero.webp","assets/dance.webp","assets/booth.webp","assets/bottle.webp"];
+if(rowsEl){var imgs=["assets/real/z26.webp","assets/real/z26.webp","assets/real/z26.webp","assets/real/z26.webp"];
 var first=nextSaturday(),html="";
 for(var i=0;i<6;i++){var d=new Date(first);d.setDate(d.getDate()+i*7);
 var label=(d.getDate()===19&&d.getMonth()===11&&d.getFullYear()===2026)?"Grand <span class='ser'>opening</span>":"Saturday <span class='ser'>night</span>";
@@ -213,7 +213,7 @@ gsap.to(el,{y:(i-1)*-46,ease:"none",scrollTrigger:{trigger:".store",start:"top b
 if(m&&!m.innerHTML){var t="";for(var i=0;i<8;i++)t+="<span>ZAYA — Saturdays only ✦ 10 PM — 3 AM ✦ Potts Point ✦&nbsp;</span>";
 m.innerHTML=t;if(window.gsap)gsap.to(m,{xPercent:-50,ease:"none",duration:30,repeat:-1});}})();
 (function(){var b2=document.getElementById("booths2");
-if(b2){var moments=[["party-1","The booths"],["party-2","The DJ"],["party-3","Birthdays"],["party-4","The floor"],["hero-crowd","Grand opening"],["booth","VIP"],["hero-bottle","Bottles"],["dance","Afro House"],["hero","The room"],["bottle","Bottle service"],["party-4","Lasers"],["party-1","Sparklers"],["party-3","Confetti"],["party-2","Peak hour"],["hero-crowd","Hands up"],["dance","Euro anthems"]];var h="";
+if(b2){var moments=[["real/z02","The booths"],["real/z17","The DJ"],["real/z19","Birthdays"],["real/z12","The floor"],["real/z25","Grand opening"],["real/z04","VIP"],["real/z22","Bottles"],["real/z07","Afro House"],["real/z08","The room"],["real/z28","Bottle service"],["real/z06","Lasers"],["real/z14","Sparklers"],["real/z18","Confetti"],["real/z10","Peak hour"],["real/z26","Hands up"],["real/z16","Euro anthems"]];var h="";
 for(var i=1;i<=16;i++){var n=String(i).padStart(2,"0");
 h+="<a class='booth' target='_blank' rel='noopener' href='https://wa.me/61470528741?text="+encodeURIComponent("Hi ZAYA, tickets and tables for this Saturday please")+"'>"
 +"<img src='assets/"+moments[i-1][0]+".webp' alt='"+moments[i-1][1]+"' loading='lazy'><span class='lab'>"+moments[i-1][1]+" <b>Sat</b></span></a>";}
@@ -250,6 +250,10 @@ void main(){
  float ph=0.96; float pw=ph*0.83/uAspect;
  vec2 puv=vec2((duv.x-.5)/pw+.5+uTilt.x,(duv.y-0.0)/ph+uTilt.y);
  float inside=step(0.,puv.x)*step(puv.x,1.)*step(0.,puv.y)*step(puv.y,1.);
+ vec2 aq=vec2((puv.x-.5)*2.,(puv.y-.78)*2.6);
+ float arch=smoothstep(1.02,.97,length(aq));
+ inside*=mix(1.,arch,step(.78,puv.y));
+ inside*=smoothstep(0.,.012,puv.x)*smoothstep(1.,.988,puv.x);
  vec4 head=texture2D(tHead,puv);
  vec4 visor=texture2D(tVisor,puv);
  float reveal=clamp(fluid*2.4+uHover,0.,1.);
@@ -279,8 +283,8 @@ gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
 gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);done&&done()};
 img.src=src;return t}
 var ready=0;function onReady(){if(++ready===2)hero.classList.add("gl-on")}
-loadTex(0,"assets/hero-bust.webp",onReady);
-loadTex(1,"assets/hero-visor.webp",onReady);
+loadTex(0,"assets/real/z08.webp",onReady);
+loadTex(1,"assets/real/z17.webp",onReady);
 /* fluid trail canvas */
 var fc=document.createElement("canvas");fc.width=256;fc.height=256;
 var fx=fc.getContext("2d");fx.fillStyle="#000";fx.fillRect(0,0,256,256);
