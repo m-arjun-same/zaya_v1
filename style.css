@@ -1062,3 +1062,8 @@ section::before,footer::before{opacity:.26}
 section::after,footer::after{background:linear-gradient(180deg,#0d0c12 0%,rgba(13,12,18,.38) 16%,rgba(43,18,74,.34) 50%,rgba(13,12,18,.38) 84%,#0d0c12 100%)}
 section h1,section h2,section h3{color:var(--cream)!important}
 .soc-links a{color:var(--cream)}
+/* story text above photos */
+.story-field .sf{z-index:1}
+.sf-quote,.sf-chip{z-index:6}
+.sf-quote{text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.9)}
+.sf-chip{background:rgba(13,12,18,.72)}
