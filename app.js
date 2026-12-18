@@ -431,10 +431,10 @@ var sec=document.getElementById("saturdayNights");if(!sec)return;
 var panels=[...sec.querySelectorAll(".diag-panel")],char=sec.querySelector("#diagCharWrap"),
 list=[...sec.querySelectorAll(".diag-list > *")],name=sec.querySelector(".diag-name");
 var CHARS=[
-{img:"assets/footer-dj.png",name:"The DJ",sub:"AFRO HOUSE · HOUSE · IBIZA ANTHEMS",panels:["z22","z05","z23","z20"]},
-{img:"assets/door-left.png",name:"The Host",sub:"STEVIE MELANI · OWNER · EVERY SATURDAY",panels:["z17","z12","z14","z08"]},
-{img:"assets/hero-bust2.png",name:"The VIP",sub:"BOOTHS · BOTTLE SERVICE · BOOK DIRECT",panels:["z04","z22","z28","z26"]},
-{img:"assets/door-right.png",name:"The Birthday Star",sub:"BIRTHDAY PACKAGES · YOUR NIGHT, YOUR TABLE",panels:["z19","z18","z25","z10"]},
+{img:"assets/char-dj.png",name:"The DJ",sub:"AFRO HOUSE · HOUSE · IBIZA ANTHEMS",panels:["z22","z05","z23","z20"]},
+{img:"assets/char-host.png",name:"The Host",sub:"STEVIE MELANI · OWNER · EVERY SATURDAY",panels:["z17","z12","z14","z08"]},
+{img:"assets/char-vip.png",name:"The VIP",sub:"BOOTHS · BOTTLE SERVICE · BOOK DIRECT",panels:["z04","z22","z28","z26"]},
+{img:"assets/char-birthday.png",name:"The Birthday Star",sub:"BIRTHDAY PACKAGES · YOUR NIGHT, YOUR TABLE",panels:["z19","z18","z25","z10"]},
 {img:"assets/hero-visor2.png",name:"The Protagonist",sub:"YOU · THIS SATURDAY · 10 PM — 3 AM",panels:["z16","z27","z29","z30"]}];
 var items=[...sec.querySelectorAll(".diag-item")],cur=0,timer=null;
 var imgA=document.getElementById("diagChar"),imgB=document.getElementById("diagCharB"),front=imgA,back=imgB;
