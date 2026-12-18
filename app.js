@@ -427,7 +427,7 @@ setInterval(function(){
 
 /* diagonal character section: panels slide, character parallax */
 (function(){
-var sec=document.getElementById("saturdayNights");if(!sec)return;
+var sec=document.getElementById("saturdayNights");if(!sec||!sec.classList.contains("diag-sec"))return;
 var panels=[...sec.querySelectorAll(".diag-panel")],char=sec.querySelector("#diagCharWrap"),
 list=[...sec.querySelectorAll(".diag-list > *")],name=sec.querySelector(".diag-name");
 var CHARS=[
@@ -502,4 +502,25 @@ sec.addEventListener("pointermove",function(e){tx=(e.clientX/innerWidth-.5)*2;ty
  }
  requestAnimationFrame(frame);
 })();
+})();
+
+/* accordion characters: hover/tap expands diagonal panel exact like video */
+(function(){
+var sec=document.getElementById("saturdayNights");if(!sec||!sec.classList.contains("acc-sec"))return;
+var panels=[...sec.querySelectorAll(".acc-panel")],items=[...sec.querySelectorAll(".acc-item")],cur=0,timer=null;
+function show(n){
+ cur=n;
+ panels.forEach(function(el,i){el.classList.toggle("on",i===n)});
+ items.forEach(function(el,i){el.classList.toggle("on",i===n)});
+}
+function cycle(){clearInterval(timer);timer=setInterval(function(){
+ var r=sec.getBoundingClientRect();
+ if(r.top<innerHeight&&r.bottom>0)show((cur+1)%panels.length);
+},3400)}
+panels.concat(items).forEach(function(el){
+ var n=+el.dataset.c;
+ el.addEventListener("pointerenter",function(){if(matchMedia("(hover:hover)").matches){show(n);cycle()}});
+ el.addEventListener("click",function(){show(n);cycle()});
+});
+cycle();
 })();
