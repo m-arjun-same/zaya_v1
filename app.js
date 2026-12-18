@@ -465,3 +465,12 @@ if(hero&&dj&&matchMedia("(pointer:fine)").matches){
  });
 }
 })();
+
+/* about play toggles owner song */
+(function(){
+var ap=document.getElementById("aboutPlay"),au=document.getElementById("ownerSong"),sb=document.getElementById("songBtn");
+if(!ap||!au)return;
+ap.addEventListener("click",function(){if(sb)sb.click();});
+au.addEventListener("play",function(){ap.textContent="❚❚";});
+au.addEventListener("pause",function(){ap.textContent="▶";});
+})();
