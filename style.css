@@ -1009,3 +1009,56 @@ body.song-on .about-media img{animation-duration:5s}
  .about-play{width:62px;height:62px}
 }
 .about-script,.neon{font-family:"Caveat",cursive!important}
+
+/* club photo background — total sections (reference: dark photo collage, purple wash, feathered) */
+body{background:#0d0c12;color:var(--cream)}
+.wordmark,.mono{color:var(--cream)}
+#menuBtn{background:var(--cream);border-color:var(--cream)}
+#menuBtn i{background:var(--olive)}
+#menu{background:#12101c}
+section,footer{position:relative;isolation:isolate;background-color:#0d0c12!important;background-image:none!important;color:var(--cream)}
+section::before,footer::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/real/z03.webp) center/cover;opacity:.17;filter:saturate(1.35) contrast(1.05);pointer-events:none}
+section::after,footer::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0d0c12 0%,rgba(13,12,18,.5) 16%,rgba(43,18,74,.42) 50%,rgba(13,12,18,.5) 84%,#0d0c12 100%);pointer-events:none}
+.hero::before{background-image:url(assets/real/z01.webp);opacity:.22}
+.story::before{background-image:url(assets/real/z14.webp)}
+.doors::before{background-image:url(assets/real/z08.webp)}
+.hall::before{background-image:url(assets/real/z16.webp)}
+.store::before{background-image:url(assets/real/z22.webp)}
+.partners::before{background-image:url(assets/real/z10.webp)}
+.socials::before{background-image:url(assets/real/z25.webp)}
+.page-hero::before{background-image:url(assets/real/z02.webp);opacity:.22}
+.statement::before{background-image:url(assets/real/z13.webp)}
+.bignum::before{background-image:url(assets/real/z15.webp)}
+.page-intro::before{background-image:url(assets/real/z18.webp)}
+.counters::before{background-image:url(assets/real/z20.webp)}
+.tickets::before{background-image:url(assets/real/z05.webp)}
+.rows::before{background-image:url(assets/real/z11.webp)}
+.seasons::before{background-image:url(assets/real/z17.webp)}
+.bwcollage::before{background-image:url(assets/real/z19.webp)}
+.laurels::before{background-image:url(assets/real/z21.webp)}
+.venue-card::before{background-image:url(assets/real/z23.webp)}
+.schedule::before{background-image:url(assets/real/z26.webp)}
+.chapters::before{background-image:url(assets/real/z27.webp)}
+.booking::before{background-image:url(assets/real/z28.webp)}
+footer::before{background-image:url(assets/real/z29.webp)}
+.bridge::before,.bridge::after,.about-club::before,.about-club::after{content:none}
+.bridge img{filter:brightness(.82) saturate(1.25)}
+.about-club{background:#0d0c12}
+.about-bg{opacity:.26}
+.about-bg::after{background:radial-gradient(ellipse at 50% 30%,rgba(43,18,74,.35),#0d0c12 78%)}
+.hero .contours{color:#4a3a6b;opacity:.55}
+.hn-ser,.hn-grot{color:var(--cream)}
+.hero .ticket{color:var(--olive)}
+.door h2 .ser,.store-head h2 .ser,.partners h2 .ser,.socials h2 .ser{color:var(--serdark)}
+.ltrack,.soc-links{color:var(--cream)}
+.soc-badge{border-color:rgba(244,244,237,.4)}
+.foot-panel{background:#12101c}
+.foot-panel::before{background:#12101c}
+.hero-wrap{background:#0d0c12}
+#blob{opacity:.16}
+section h1,section h2,section h3{color:var(--cream)}
+section::before,footer::before{opacity:.26}
+.hero::before,.page-hero::before{opacity:.3}
+section::after,footer::after{background:linear-gradient(180deg,#0d0c12 0%,rgba(13,12,18,.38) 16%,rgba(43,18,74,.34) 50%,rgba(13,12,18,.38) 84%,#0d0c12 100%)}
+section h1,section h2,section h3{color:var(--cream)!important}
+.soc-links a{color:var(--cream)}
