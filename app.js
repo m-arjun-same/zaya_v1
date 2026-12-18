@@ -346,9 +346,32 @@ vs.forEach(function(v){io.observe(v);});
 /* TOMORROW grand opening: scrolling tapes + countdown */
 (function(){
 var stage=document.getElementById("tomorrow");if(!stage)return;
-var phrase='<i>ZAYA SYDNEY</i><i>⚠</i><i>GRAND OPENING</i><i>≫≫</i><i>TOMORROW</i><i>⚠</i><i>SAT 19 DEC</i><i>≫≫</i>';
+var OPEN=Date.parse("2026-12-19T11:00:00Z"),CLOSE=OPEN+5*3600e3,NOW=Date.now();
+var SAT0=Date.parse("2026-12-18T13:00:00Z"); /* Sat 19 Dec 00:00 Sydney */
+var state=NOW<SAT0?"tomorrow":NOW<CLOSE?"tonight":"weekly";
+function nextSaturday(){
+ var parts=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",weekday:"short",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",hour12:false}).formatToParts(new Date());
+ var o={};parts.forEach(function(x){o[x.type]=x.value});
+ var days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],dow=days.indexOf(o.weekday);
+ var add=(6-dow+7)%7;if(add===0&&+o.hour>=22)add=7;
+ var base=Date.UTC(+o.year,+o.month-1,+o.day+add,22,0,0);
+ /* Sydney offset at that date */
+ var off=new Intl.DateTimeFormat("en-US",{timeZone:"Australia/Sydney",timeZoneName:"longOffset"}).formatToParts(new Date(base)).find(function(x){return x.type==="timeZoneName"}).value;
+ var m=off.match(/GMT([+-]\d+)/),hrs=m?+m[1]:11;
+ return base-hrs*3600e3;
+}
+var CFG={
+ tomorrow:{word:"TOMORROW",kicker:"GRAND OPENING",meta:"SAT 19 DEC · 10 PM–3 AM",tape:"TOMORROW",tape2:"SAT 19 DEC",target:OPEN,label:"DOORS OPEN IN"},
+ tonight:{word:"TONIGHT",kicker:"GRAND OPENING",meta:"TONIGHT · 10 PM–3 AM",tape:"TONIGHT",tape2:"GRAND OPENING",target:OPEN,label:"DOORS OPEN IN"},
+ weekly:{word:"EVERY SATURDAY",kicker:"ZAYA SYDNEY",meta:"SATURDAYS · 10 PM–3 AM",tape:"EVERY SATURDAY",tape2:"SATURDAYS ONLY",target:nextSaturday(),label:"NEXT SATURDAY IN"}
+}[state];
+var phrase='<i>ZAYA SYDNEY</i><i>⚠</i><i>'+CFG.kicker+'</i><i>≫≫</i><i>'+CFG.tape+'</i><i>⚠</i><i>'+CFG.tape2+'</i><i>≫≫</i>';
 stage.querySelectorAll(".tmr-track").forEach(function(t){t.innerHTML=phrase.repeat(6)});
 var word=document.getElementById("tmrWord");
+word.textContent=CFG.word;
+stage.querySelector(".tmr-kicker").textContent=CFG.kicker;
+stage.querySelector(".tmr-meta").textContent=CFG.meta;
+var cdLabel=document.getElementById("tmrCdLabel");if(cdLabel)cdLabel.textContent=CFG.label;
 word.innerHTML=[...word.textContent].map(function(c){return "<span>"+c+"</span>"}).join("");
 function fit(){word.style.fontSize="100px";var w=word.scrollWidth;word.style.fontSize=Math.min(240,innerWidth*0.93/w*100)+"px"}
 fit();addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit);
@@ -393,8 +416,9 @@ stage.addEventListener("pointermove",function(e){tx=(e.clientX/innerWidth-.5)*2;
  }
  lastY=scrollY;requestAnimationFrame(frame);
 })();
-var target=Date.parse("2026-12-19T11:00:00Z"),cd=document.getElementById("tmrCd");
+var target=CFG.target,cd=document.getElementById("tmrCd");
 setInterval(function(){
+ if(state==="tonight"&&Date.now()>=OPEN){if(cdLabel)cdLabel.textContent="DOORS";cd.textContent="OPEN NOW";return}
  var s=Math.max(0,Math.floor((target-Date.now())/1000)),d=Math.floor(s/86400);s%=86400;
  function pad(n){return String(n).padStart(2,"0")}
  cd.textContent=(d?d+"D ":"")+pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60);
