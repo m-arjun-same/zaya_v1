@@ -936,3 +936,14 @@ footer{background:linear-gradient(to bottom,var(--lime),#eef7c8 18%,var(--cream)
  .store-row figure.rv-img{clip-path:none!important}
  .store-row figcaption{padding-left:2px}
 }
+/* hero DJ playing 3D asset */
+.hero-bust{width:min(880px,94vw);height:auto;left:55%;bottom:-3vh}
+.hero-name{top:36%}
+@media(max-width:820px){
+ .hero-bust{width:122vw;max-width:none;left:60%;bottom:4vh}
+ .hero-name{top:24%}
+}
+@media(max-width:820px){
+ .hn-ser,.hn-grot{font-size:21.5vw}
+ .hero-bust{bottom:9vh}
+}
