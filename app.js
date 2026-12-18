@@ -52,7 +52,7 @@ darkEls.forEach(function(el){io.observe(el);});}
 var hero=document.querySelector(".hero");
 if(hero){gsap.timeline({scrollTrigger:{trigger:".hero-wrap",start:"top top",end:"+=70%",scrub:1,pin:true}})
 .fromTo(hero,{filter:"saturate(1)"},{scale:.86,borderRadius:28,filter:"saturate(.75)",ease:"power2.inOut"},0)
-.to(".hero-name,.hero-side,.hero .ticket",{opacity:0,y:-30,ease:"none"},0)
+.to(".hp-copy,.hp-dj",{opacity:0,y:-30,ease:"none"},0)
 .to(".shrink-note",{opacity:1,y:-10,ease:"none"},.45);}
 
 /* horizontal pans */
@@ -250,17 +250,17 @@ gsap.to(bar,{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:.3}});
 if(document.querySelector(".hero")){
  var tl=gsap.timeline({delay:.5,defaults:{ease:"power4.out"}});
  tl.from("header",{y:-26,opacity:0,duration:.8},0)
-   .from(".hn-ser,.hn-grot",{y:70,opacity:0,duration:1.15,stagger:.13},0)
-   .from(".hero-bust",{y:90,opacity:0,duration:1.25},.15)
-   .from(".hero .ticket,.hero-side,.song-btn",{y:26,opacity:0,duration:.85,stagger:.1},.55);
+   .from(".hp-bg",{scale:1.12,opacity:0,duration:1.4},0)
+   .from(".hp-dj",{y:90,opacity:0,duration:1.25},.15)
+   .from(".hp-copy > *",{y:34,opacity:0,duration:.9,stagger:.1},.4);
  /* DJ + name drift apart on scroll (inside hero shrink pin) */
- gsap.to(".hero-bust",{yPercent:6,ease:"none",
+ gsap.to(".hp-dj",{yPercent:5,ease:"none",
   scrollTrigger:{trigger:".hero-wrap",start:"top top",end:"+=70%",scrub:1}});
- gsap.to(".dj-glow",{opacity:.25,scale:.92,ease:"none",
+ gsap.to(".hp-bg",{scale:1.06,ease:"none",
   scrollTrigger:{trigger:".hero-wrap",start:"top top",end:"+=70%",scrub:1}});
  /* gentle pointer depth, desktop only */
  if(fine){
-  var dj=document.querySelector(".hero-bust"),nm=document.querySelector(".hero-name"),
+  var dj=document.querySelector(".hp-dj"),nm=document.querySelector(".hp-copy"),
       tx=0,ty=0,cx=0,cy=0;
   document.querySelector(".hero").addEventListener("pointermove",function(e){
    tx=(e.clientX/innerWidth-.5)*14;ty=(e.clientY/innerHeight-.5)*-10;});
@@ -272,7 +272,7 @@ if(document.querySelector(".hero")){
 
 /* headings + copy reveal once, in reading order */
 gsap.utils.toArray("section h1:not(.sr):not(.venue-title),section h2,section h3").forEach(function(el){
- if(el.closest(".story-manifesto"))return;
+ if(el.closest(".story-manifesto,.hp-copy"))return;
  gsap.from(el,{y:54,opacity:0,duration:1.05,
   scrollTrigger:{trigger:el,start:"top 88%",once:true}});
 });

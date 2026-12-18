@@ -1191,3 +1191,36 @@ body.venue-in .venue-stage{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
  .venue-title,.venue-stage{transition:none;transform:none;opacity:1}
 }
+
+/* ===== hero poster (sample exact) ===== */
+.hero-poster{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#160a24!important}
+.hero-poster::before,.hero-poster::after{display:none}
+.hp-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hp-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,4,20,.55) 0%,transparent 42%),linear-gradient(0deg,rgba(10,4,20,.5),transparent 30%)}
+.hp-dj{position:absolute;right:-1%;bottom:0;height:94%;width:auto;max-width:76%;object-fit:contain;object-position:bottom right;
+ filter:drop-shadow(-24px 18px 44px rgba(0,0,0,.55))}
+.hp-copy{position:absolute;left:7%;top:50%;transform:translateY(-44%);width:min(360px,38vw);z-index:3;color:#fff}
+.hp-chip{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.14em;
+ text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;
+ padding:7px 13px;margin-bottom:20px;background:rgba(13,12,18,.4);backdrop-filter:blur(6px)}
+.hp-h{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(54px,5.7vw,88px);
+ line-height:.92;letter-spacing:.005em;color:#fff!important;text-transform:uppercase}
+.hp-h::after{content:"";display:block;width:64px;height:5px;background:var(--lime);border-radius:3px;margin-top:16px}
+.hp-copy p{margin-top:18px;font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.94);max-width:330px;
+ text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.hp-btns{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:26px}
+.hp-tickets{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:#111;font-weight:800;
+ letter-spacing:.06em;text-decoration:none;padding:15px 30px;border-radius:999px;font-size:15px;
+ transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.hp-tickets:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(210,255,0,.35)}
+.song-btn.hp-song{position:static;transform:none;background:rgba(13,12,18,.55);backdrop-filter:blur(8px)}
+.song-btn.hp-song:hover{transform:translateY(-2px)}
+@media(max-width:640px){
+ .hero-poster{min-height:620px}
+ .hp-bg{object-position:66% center}
+ .hp-copy{left:6%;top:118px;transform:none;width:82vw}
+ .hp-h{font-size:50px}
+ .hp-copy p{font-size:14px;max-width:290px}
+ .hp-dj{width:138vw;height:auto;right:-46vw;max-width:none}
+ .hp-btns{flex-direction:row;flex-wrap:wrap;align-items:center}
+}
