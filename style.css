@@ -1224,3 +1224,11 @@ body.venue-in .venue-stage{opacity:1;transform:none}
  .hp-dj{width:138vw;height:auto;right:-46vw;max-width:none}
  .hp-btns{flex-direction:row;flex-wrap:wrap;align-items:center}
 }
+
+/* hero reverted: original hero, poster background only */
+section.hero{background-image:url("assets/hero-bg.webp")!important;background-size:cover!important;
+ background-position:center!important;background-color:#160a24!important}
+section.hero::before{display:none}
+section.hero::after{background:linear-gradient(180deg,rgba(13,12,18,.34) 0%,transparent 30%,transparent 68%,rgba(13,12,18,.55) 100%)}
+section.hero .contours{display:none}
+@media(max-width:640px){section.hero{background-position:66% center!important}}

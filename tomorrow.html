@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TOMORROW — ZAYA Sydney Grand Opening</title>
+<meta name="description" content="ZAYA Sydney grand opening tomorrow. Sat 19 Dec, 10 PM–3 AM, 36 Bayswater Rd, Potts Point.">
+<meta property="og:title" content="TOMORROW — ZAYA Sydney Grand Opening">
+<meta property="og:description" content="Sat 19 Dec · 10 PM–3 AM · 36 Bayswater Rd, Potts Point">
+<meta property="og:image" content="https://m-arjun-same.github.io/zaya_v1/assets/tomorrow-og.webp">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://m-arjun-same.github.io/zaya_v1/assets/tomorrow-og.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--lime:#b6ff00;--yellow:#ffe600;--ink:#07080a}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:#fff;font-family:"Space Grotesk",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* sample-page flow: intro -> TOMORROW (2nd section) -> next */
+.intro{min-height:62svh;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(60% 50% at 50% 40%,#1a1d12,transparent),var(--ink)}
+.intro small{letter-spacing:.45em;color:var(--lime);font-size:11px}
+.intro h2{font-family:Archivo;font-weight:900;font-size:clamp(34px,8vw,84px);line-height:.95;margin:14px 0}
+.intro p{color:#b9bcb2;font-size:14px}
+.cue{margin-top:34px;font-size:11px;letter-spacing:.35em;color:#8b8f83;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+.stage{height:240svh;position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#0a0c07}
+.plate{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:50% 18%;will-change:transform}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 26%,transparent 52%,rgba(0,0,0,.72) 88%)}
+.glow{position:absolute;inset:0;background:radial-gradient(55% 38% at 50% 34%,rgba(182,255,0,.16),transparent 70%);mix-blend-mode:screen}
+
+.top{position:absolute;top:0;left:0;right:0;z-index:8;display:flex;justify-content:space-between;align-items:flex-start;padding:20px clamp(18px,4vw,44px)}
+.logo{font-family:Archivo;line-height:.95;font-size:15px;letter-spacing:.14em}
+.logo b{display:block;font-size:24px;letter-spacing:.05em}
+.count{text-align:right;font-size:11px;letter-spacing:.3em;color:#e8eadf}
+.count b{display:block;font-family:Archivo;font-size:clamp(17px,3.4vw,26px);letter-spacing:.08em;color:var(--lime);margin-top:4px;font-variant-numeric:tabular-nums}
+
+.copy{position:absolute;z-index:6;left:0;right:0;top:44%;transform:translateY(-50%);text-align:center;padding:0 14px}
+.kicker{display:flex;align-items:center;gap:16px;justify-content:center;letter-spacing:.55em;text-indent:.55em;font-size:clamp(11px,2.6vw,15px);font-weight:700;text-shadow:0 2px 18px #000}
+.kicker:before,.kicker:after{content:"";height:1px;width:min(16vw,150px);background:rgba(255,255,255,.75)}
+h1{font-family:Archivo;font-weight:900;color:var(--lime);font-size:clamp(58px,15.5vw,210px);line-height:.98;letter-spacing:-.01em;text-shadow:0 0 34px rgba(182,255,0,.35),0 4px 30px rgba(0,0,0,.6)}
+h1 span{display:inline-block;opacity:0;transform:translateY(46px) rotate(3deg);will-change:transform,opacity}
+.meta{margin-top:16px;font-size:clamp(13px,3.4vw,19px);letter-spacing:.22em;font-weight:700;text-shadow:0 2px 16px #000}
+.addr{margin-top:7px;font-size:clamp(11px,2.8vw,14px);letter-spacing:.3em;color:#e6e8dc;text-shadow:0 2px 14px #000}
+.cta{display:inline-block;margin-top:26px;background:var(--lime);color:#0a0c05;font-family:Archivo;font-weight:800;letter-spacing:.06em;font-size:clamp(15px,3.6vw,19px);padding:16px 34px;border-radius:999px;box-shadow:0 0 34px rgba(182,255,0,.45);transition:transform .25s}
+.cta:hover{transform:scale(1.05)}
+
+/* yellow tapes — real scrolling ribbons */
+.tape{position:absolute;left:-12vw;width:124vw;overflow:hidden;white-space:nowrap;background:var(--yellow);color:#111;font-family:Archivo;font-weight:800;box-shadow:0 14px 34px rgba(0,0,0,.45);will-change:transform}
+.tape .track{display:inline-block;will-change:transform;padding:.42em 0}
+.tape i{font-style:normal;padding:0 .9em}
+.tape .hz{letter-spacing:.1em}
+.tape:before,.tape:after{content:"";position:absolute;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,#111 0 14px,transparent 14px 26px);opacity:.85}
+.tape:before{top:3px}.tape:after{bottom:3px}
+.tape-back{z-index:3;top:27%;transform:rotate(-4deg);font-size:clamp(13px,2.6vw,20px);opacity:.82;filter:saturate(.9)}
+.tape-front{z-index:7;bottom:19%;transform:rotate(-3.2deg);font-size:clamp(17px,4.4vw,32px)}
+.tape-fore{z-index:9;bottom:4.5%;transform:rotate(2.4deg) scale(1.12);font-size:clamp(20px,5.4vw,40px);filter:blur(2.5px);opacity:.95;pointer-events:none}
+
+.hud{position:absolute;z-index:5;color:rgba(255,255,255,.8);font-size:15px}
+.hud.a{left:12%;top:38%}.hud.b{right:13%;top:24%}.hud.c{left:47%;top:40%}
+.hrs{position:absolute;z-index:6;right:clamp(16px,4vw,44px);top:37%;font-size:11px;letter-spacing:.3em;color:#dfe3d2;text-shadow:0 2px 12px #000}
+
+.next{min-height:88svh;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(60% 50% at 50% 60%,#141810,transparent),var(--ink)}
+.next small{letter-spacing:.45em;color:var(--lime);font-size:11px}
+.next h2{font-family:Archivo;font-weight:900;font-size:clamp(36px,9vw,96px);line-height:.95;margin:14px 0}
+.next p{color:#b9bcb2;font-size:14px;max-width:420px}
+@media (prefers-reduced-motion:reduce){.cue{animation:none}h1 span{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<section class="intro">
+  <div>
+    <small>ZAYA SYDNEY</small>
+    <h2>SAMPLE PAGE</h2>
+    <p>Scroll — the TOMORROW grand-opening section replaces the second section.</p>
+    <div class="cue">SCROLL ↓</div>
+  </div>
+</section>
+
+<section class="stage" id="tomorrow">
+  <div class="pin">
+    <img class="plate" id="plate" src="assets/tomorrow-dj.webp" alt="ZAYA DJ under lime spotlight">
+    <div class="shade"></div><div class="glow"></div>
+
+    <div class="tape tape-back" data-dir="-1" data-speed="0.35"><div class="track"></div></div>
+
+    <div class="top">
+      <div class="logo">SYDNEY<b>ZAYA</b></div>
+      <div class="count">DOORS OPEN IN<b id="cd">--:--:--</b></div>
+    </div>
+
+    <div class="hud a">+</div><div class="hud b">+</div><div class="hud c">+</div>
+    <div class="hrs">&lt; 24 HRS</div>
+
+    <div class="copy">
+      <div class="kicker">GRAND OPENING</div>
+      <h1 id="word">TOMORROW</h1>
+      <div class="meta">SAT 19 DEC · 10 PM–3 AM</div>
+      <div class="addr">36 BAYSWATER RD, POTTS POINT</div>
+      <a class="cta" href="booking.html">GET TICKETS ↗</a>
+    </div>
+
+    <div class="tape tape-front" data-dir="1" data-speed="0.8"><div class="track"></div></div>
+    <div class="tape tape-fore" data-dir="-1" data-speed="1.5"><div class="track"></div></div>
+  </div>
+</section>
+
+<section class="next">
+  <div>
+    <small>AFTER THE TAPES</small>
+    <h2>SATURDAYS<br>ONLY</h2>
+    <p>Next section continues here — in the real site this TOMORROW block sits as section two, right after the hero.</p>
+  </div>
+</section>
+
+<script>
+const phrase='<i>ZAYA SYDNEY</i><i class="hz">⚠</i><i>GRAND OPENING</i><i class="hz">≫≫</i><i>TOMORROW</i><i class="hz">⚠</i><i>SAT 19 DEC</i><i class="hz">≫≫</i>';
+document.querySelectorAll('.tape .track').forEach(t=>{t.innerHTML=phrase.repeat(6)});
+
+const word=document.getElementById('word');
+word.innerHTML=[...word.textContent].map(c=>`<span>${c}</span>`).join('');
+const letters=[...word.children], plate=document.getElementById('plate'),
+      stage=document.getElementById('tomorrow'),
+      tapes=[...document.querySelectorAll('.tape')].map(el=>({el,track:el.firstElementChild,dir:+el.dataset.dir,speed:+el.dataset.speed,base:el.classList.contains('tape-back')?-4:el.classList.contains('tape-front')?-3.2:2.4}));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastY=scrollY, vel=0, drift=0;
+
+function frame(){
+  const r=stage.getBoundingClientRect(), vh=innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));           // 0→1 through pinned section
+  const enter=Math.min(1,Math.max(0,(vh-r.top)/(vh*0.75)));       // reveal as it enters
+  vel+=((scrollY-lastY)-vel)*0.12; lastY=scrollY;
+  if(!reduced) drift+=0.55+Math.min(14,Math.abs(vel)*0.55);      // tapes always crawl, scroll speeds them
+  tapes.forEach(({el,track,dir,speed,base})=>{
+    const w=track.scrollWidth/2, x=-((drift*speed)%w);
+    track.style.transform=`translateX(${dir>0?x-w/2:-x-w/2}px)`;
+    el.style.transform=`rotate(${base+(p-0.5)*2.2*dir}deg) translateY(${(p-0.5)*36*speed*dir}px)`;
+  });
+  plate.style.transform=`translateY(${(p-0.5)*-46}px) scale(${1.04+p*0.05})`;
+  letters.forEach((s,i)=>{
+    const q=Math.min(1,Math.max(0,enter*1.5-i*0.07));
+    s.style.opacity=q; s.style.transform=`translateY(${(1-q)*46}px) rotate(${(1-q)*3}deg)`;
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+const target=Date.parse('2026-12-19T11:00:00Z'); // Sat 19 Dec 10 PM Sydney (AEDT)
+const cd=document.getElementById('cd');
+setInterval(()=>{
+  let s=Math.max(0,Math.floor((target-Date.now())/1000));
+  const d=Math.floor(s/86400); s%=86400;
+  const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');
+  cd.textContent=(d?d+'D ':'')+`${h}:${m}:${x}`;
+},250);
+</script>
+</body>
+</html>
