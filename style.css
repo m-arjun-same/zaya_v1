@@ -1319,3 +1319,6 @@ section.hero .contours{display:none}
 .diag-char{transition:opacity .38s}
 .diag-panel img.swap{opacity:0}
 .diag-panel img{transition:opacity .38s,filter .45s,transform .6s cubic-bezier(.22,1,.36,1)}
+.diag-charwrap{position:absolute;z-index:3;left:50%;bottom:0;height:96svh;width:min(88vw,620px);transform:translateX(-50%);pointer-events:none;will-change:transform}
+.diag-charwrap .diag-char{left:50%;bottom:0;height:100%;max-width:none;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .5s}
+@media(max-width:700px){.diag-charwrap{height:90svh}}

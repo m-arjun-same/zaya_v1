@@ -428,7 +428,7 @@ setInterval(function(){
 /* diagonal character section: panels slide, character parallax */
 (function(){
 var sec=document.getElementById("saturdayNights");if(!sec)return;
-var panels=[...sec.querySelectorAll(".diag-panel")],char=sec.querySelector(".diag-char"),
+var panels=[...sec.querySelectorAll(".diag-panel")],char=sec.querySelector("#diagCharWrap"),
 list=[...sec.querySelectorAll(".diag-list > *")],name=sec.querySelector(".diag-name");
 var CHARS=[
 {img:"assets/footer-dj.png",name:"The DJ",sub:"AFRO HOUSE · HOUSE · IBIZA ANTHEMS",panels:["z22","z05","z23","z20"]},
@@ -437,19 +437,36 @@ var CHARS=[
 {img:"assets/door-right.png",name:"The Birthday Star",sub:"BIRTHDAY PACKAGES · YOUR NIGHT, YOUR TABLE",panels:["z19","z18","z25","z10"]},
 {img:"assets/hero-visor2.png",name:"The Protagonist",sub:"YOU · THIS SATURDAY · 10 PM — 3 AM",panels:["z16","z27","z29","z30"]}];
 var items=[...sec.querySelectorAll(".diag-item")],cur=0,timer=null;
+var imgA=document.getElementById("diagChar"),imgB=document.getElementById("diagCharB"),front=imgA,back=imgB;
 function show(n){
+ if(n===cur&&front.src)return;
  cur=n;var c=CHARS[n];
  items.forEach(function(el,i){el.classList.toggle("on",i===n)});
- char.classList.add("swap");
- panels.forEach(function(el){el.querySelector("img").classList.add("swap")});
- setTimeout(function(){
-  char.src=c.img;
-  document.getElementById("diagName").textContent=c.name;
-  document.getElementById("diagSub").textContent=c.sub;
-  panels.forEach(function(el,i){el.querySelector("img").src="assets/real/"+c.panels[i]+".webp"});
-  char.classList.remove("swap");
-  panels.forEach(function(el){el.querySelector("img").classList.remove("swap")});
- },380);
+ /* character slides in from the diagonal slide, old one slides out opposite */
+ back.src=c.img;
+ back.style.transition="none";
+ back.style.transform="translateX(calc(-50% - 46%)) translateY(7%) rotate(-5deg)";
+ back.style.opacity="0";
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+  back.style.transition="";
+  back.style.transform="translateX(-50%) translateY(0) rotate(0deg)";
+  back.style.opacity="1";
+  front.style.transform="translateX(calc(-50% + 34%)) translateY(-4%) rotate(4deg)";
+  front.style.opacity="0";
+ })});
+ var t=front;front=back;back=t;
+ document.getElementById("diagName").textContent=c.name;
+ document.getElementById("diagSub").textContent=c.sub;
+ /* slide images slide inside their diagonal panels, staggered */
+ panels.forEach(function(el,i){
+  var img=el.querySelector("img");
+  img.animate([{transform:"scale(1.18) translateY(0)",opacity:1},
+   {transform:"scale(1.18) translateY(-9%)",opacity:0,offset:.45},
+   {transform:"scale(1.18) translateY(9%)",opacity:0,offset:.55},
+   {transform:"scale(1.18) translateY(0)",opacity:1}],
+   {duration:760,delay:i*90,easing:"cubic-bezier(.22,1,.36,1)"});
+  setTimeout(function(){img.src="assets/real/"+c.panels[i]+".webp"},340+i*90);
+ });
 }
 function cycle(){clearInterval(timer);timer=setInterval(function(){
  var r=sec.getBoundingClientRect();
