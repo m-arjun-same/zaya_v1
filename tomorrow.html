@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://m-arjun-same.github.io/zaya_v1/assets/tomorrow-og.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Saira+Condensed:wght@600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--lime:#b6ff00;--yellow:#ffe600;--ink:#07080a}
@@ -23,7 +23,7 @@ a{color:inherit;text-decoration:none}
 /* sample-page flow: intro -> TOMORROW (2nd section) -> next */
 .intro{min-height:62svh;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(60% 50% at 50% 40%,#1a1d12,transparent),var(--ink)}
 .intro small{letter-spacing:.45em;color:var(--lime);font-size:11px}
-.intro h2{font-family:Archivo;font-weight:900;font-size:clamp(34px,8vw,84px);line-height:.95;margin:14px 0}
+.intro h2{font-family:Archivo,Arial,sans-serif;font-weight:900;font-size:clamp(34px,8vw,84px);line-height:.95;margin:14px 0}
 .intro p{color:#b9bcb2;font-size:14px}
 .cue{margin-top:34px;font-size:11px;letter-spacing:.35em;color:#8b8f83;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(8px)}}
@@ -35,29 +35,29 @@ a{color:inherit;text-decoration:none}
 .glow{position:absolute;inset:0;background:radial-gradient(55% 38% at 50% 34%,rgba(182,255,0,.16),transparent 70%);mix-blend-mode:screen}
 
 .top{position:absolute;top:0;left:0;right:0;z-index:8;display:flex;justify-content:space-between;align-items:flex-start;padding:20px clamp(18px,4vw,44px)}
-.logo{font-family:Archivo;line-height:.95;font-size:15px;letter-spacing:.14em}
+.logo{font-family:Archivo,Arial,sans-serif;line-height:.95;font-size:15px;letter-spacing:.14em}
 .logo b{display:block;font-size:24px;letter-spacing:.05em}
 .count{text-align:right;font-size:11px;letter-spacing:.3em;color:#e8eadf}
-.count b{display:block;font-family:Archivo;font-size:clamp(17px,3.4vw,26px);letter-spacing:.08em;color:var(--lime);margin-top:4px;font-variant-numeric:tabular-nums}
+.count b{display:block;font-family:Archivo,Arial,sans-serif;font-size:clamp(17px,3.4vw,26px);letter-spacing:.08em;color:var(--lime);margin-top:4px;font-variant-numeric:tabular-nums}
 
-.copy{position:absolute;z-index:6;left:0;right:0;top:44%;transform:translateY(-50%);text-align:center;padding:0 14px}
+.copy{position:absolute;z-index:6;left:0;right:0;top:47%;transform:translateY(-50%);text-align:center;padding:0 14px}
 .kicker{display:flex;align-items:center;gap:16px;justify-content:center;letter-spacing:.55em;text-indent:.55em;font-size:clamp(11px,2.6vw,15px);font-weight:700;text-shadow:0 2px 18px #000}
 .kicker:before,.kicker:after{content:"";height:1px;width:min(16vw,150px);background:rgba(255,255,255,.75)}
-h1{font-family:Archivo;font-weight:900;color:var(--lime);font-size:clamp(58px,15.5vw,210px);line-height:.98;letter-spacing:-.01em;text-shadow:0 0 34px rgba(182,255,0,.35),0 4px 30px rgba(0,0,0,.6)}
+h1{width:max-content;margin:0 auto;font-family:"Saira Condensed",Archivo,Arial,sans-serif;font-weight:800;white-space:nowrap;color:var(--lime);font-size:clamp(66px,17.5vw,230px);line-height:.98;letter-spacing:-.01em;text-shadow:0 0 34px rgba(182,255,0,.35),0 4px 30px rgba(0,0,0,.6)}
 h1 span{display:inline-block;opacity:0;transform:translateY(46px) rotate(3deg);will-change:transform,opacity}
 .meta{margin-top:16px;font-size:clamp(13px,3.4vw,19px);letter-spacing:.22em;font-weight:700;text-shadow:0 2px 16px #000}
 .addr{margin-top:7px;font-size:clamp(11px,2.8vw,14px);letter-spacing:.3em;color:#e6e8dc;text-shadow:0 2px 14px #000}
-.cta{display:inline-block;margin-top:26px;background:var(--lime);color:#0a0c05;font-family:Archivo;font-weight:800;letter-spacing:.06em;font-size:clamp(15px,3.6vw,19px);padding:16px 34px;border-radius:999px;box-shadow:0 0 34px rgba(182,255,0,.45);transition:transform .25s}
+.cta{display:inline-block;margin-top:26px;background:var(--lime);color:#0a0c05;font-family:Archivo,Arial,sans-serif;font-weight:800;letter-spacing:.06em;font-size:clamp(15px,3.6vw,19px);padding:16px 34px;border-radius:999px;box-shadow:0 0 34px rgba(182,255,0,.45);transition:transform .25s}
 .cta:hover{transform:scale(1.05)}
 
 /* yellow tapes — real scrolling ribbons */
-.tape{position:absolute;left:-12vw;width:124vw;overflow:hidden;white-space:nowrap;background:var(--yellow);color:#111;font-family:Archivo;font-weight:800;box-shadow:0 14px 34px rgba(0,0,0,.45);will-change:transform}
+.tape{font-family:"Saira Condensed",Archivo,Arial,sans-serif;position:absolute;left:-12vw;width:124vw;overflow:hidden;white-space:nowrap;background:var(--yellow);color:#111;font-weight:800;box-shadow:0 14px 34px rgba(0,0,0,.45);will-change:transform}
 .tape .track{display:inline-block;will-change:transform;padding:.42em 0}
 .tape i{font-style:normal;padding:0 .9em}
 .tape .hz{letter-spacing:.1em}
 .tape:before,.tape:after{content:"";position:absolute;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,#111 0 14px,transparent 14px 26px);opacity:.85}
 .tape:before{top:3px}.tape:after{bottom:3px}
-.tape-back{z-index:3;top:27%;transform:rotate(-4deg);font-size:clamp(13px,2.6vw,20px);opacity:.82;filter:saturate(.9)}
+.tape-back{z-index:3;top:20.5%;transform:rotate(-4deg);font-size:clamp(13px,2.6vw,20px);opacity:.68;filter:saturate(.9)}
 .tape-front{z-index:7;bottom:19%;transform:rotate(-3.2deg);font-size:clamp(17px,4.4vw,32px)}
 .tape-fore{z-index:9;bottom:4.5%;transform:rotate(2.4deg) scale(1.12);font-size:clamp(20px,5.4vw,40px);filter:blur(2.5px);opacity:.95;pointer-events:none}
 
@@ -67,8 +67,9 @@ h1 span{display:inline-block;opacity:0;transform:translateY(46px) rotate(3deg);w
 
 .next{min-height:88svh;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(60% 50% at 50% 60%,#141810,transparent),var(--ink)}
 .next small{letter-spacing:.45em;color:var(--lime);font-size:11px}
-.next h2{font-family:Archivo;font-weight:900;font-size:clamp(36px,9vw,96px);line-height:.95;margin:14px 0}
+.next h2{font-family:Archivo,Arial,sans-serif;font-weight:900;font-size:clamp(36px,9vw,96px);line-height:.95;margin:14px 0}
 .next p{color:#b9bcb2;font-size:14px;max-width:420px}
+@media(min-width:700px){.tape-back{top:15%}}
 @media (prefers-reduced-motion:reduce){.cue{animation:none}h1 span{opacity:1;transform:none}}
 </style>
 </head>
@@ -96,7 +97,6 @@ h1 span{display:inline-block;opacity:0;transform:translateY(46px) rotate(3deg);w
     </div>
 
     <div class="hud a">+</div><div class="hud b">+</div><div class="hud c">+</div>
-    <div class="hrs">&lt; 24 HRS</div>
 
     <div class="copy">
       <div class="kicker">GRAND OPENING</div>
@@ -125,6 +125,8 @@ document.querySelectorAll('.tape .track').forEach(t=>{t.innerHTML=phrase.repeat(
 
 const word=document.getElementById('word');
 word.innerHTML=[...word.textContent].map(c=>`<span>${c}</span>`).join('');
+function fit(){word.style.fontSize='100px';const w=word.scrollWidth;word.style.fontSize=Math.min(240,innerWidth*0.93/w*100)+'px'}
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 const letters=[...word.children], plate=document.getElementById('plate'),
       stage=document.getElementById('tomorrow'),
       tapes=[...document.querySelectorAll('.tape')].map(el=>({el,track:el.firstElementChild,dir:+el.dataset.dir,speed:+el.dataset.speed,base:el.classList.contains('tape-back')?-4:el.classList.contains('tape-front')?-3.2:2.4}));
