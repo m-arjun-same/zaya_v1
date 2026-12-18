@@ -1334,21 +1334,3 @@ section.hero .contours{display:none}
 .split-pill{white-space:nowrap}
 .split-sec:last-of-type .split-copy{bottom:19svh}
 @media(max-width:640px){.split-pill{padding:14px 34px}.split-plaque{bottom:28svh}.split-sec:last-of-type .split-copy{bottom:24svh}}
-
-/* ===== business flow pass: visit section + readable copy ===== */
-.visit{position:relative;padding:14svh clamp(20px,5vw,72px);background:#0d0c12;color:#f4f4ed}
-.visit::before{background-image:url(assets/real/z08.webp)}
-.visit-head{max-width:640px;margin-bottom:7svh}
-.visit-head p{margin-top:18px;color:#c9cbc0;line-height:1.65;font-size:16px}
-.visit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.visit-card{background:rgba(18,16,28,.82);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:26px 24px;display:grid;gap:8px;align-content:start;backdrop-filter:blur(8px);transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s}
-.visit-card:hover{transform:translateY(-6px);border-color:var(--lime)}
-.visit-card small{letter-spacing:.32em;font-size:10px;color:var(--lime);font-weight:700}
-.visit-card b{font-size:24px;line-height:1.15}
-.visit-card span{color:#b9bcb2;font-size:14px;line-height:1.5}
-.visit-card a{margin-top:10px;color:var(--lime);font-weight:700;font-size:14px;letter-spacing:.04em}
-@media(max-width:900px){.visit-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.visit-grid{grid-template-columns:1fr}.visit{padding:11svh 20px}}
-.split-copy{background:rgba(5,5,8,.62);color:#fff;mix-blend-mode:normal;padding:12px 20px;border-radius:14px;backdrop-filter:blur(6px)}
-.doors{min-height:0!important;padding:13svh clamp(20px,5vw,72px)!important}
-@media(max-width:700px){.doors-grid{grid-template-columns:1fr!important;gap:44px;text-align:left;padding-left:0!important;max-width:100%!important}.doors .side{display:none!important}}
