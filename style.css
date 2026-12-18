@@ -1276,3 +1276,46 @@ section.hero .contours{display:none}
 .tmr-progress i{display:block;height:100%;background:var(--lime);transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px rgba(182,255,0,.8)}
 .tmr-kicker,.tmr-meta,.tmr-addr,.tmr-cta{will-change:transform,opacity}
 @media(prefers-reduced-motion:reduce){.tmr-sweep,.tmr-hud,.tmr-cta,.tmr-count b{animation:none}}
+
+/* ===== diagonal character section (reference: anime character page) ===== */
+.diag-sec{height:210svh;position:relative;background:#f2f2ef}
+.diag-sec::before,.diag-sec::after{content:none!important}
+.diag-pin{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(160deg,#f7f7f4,#ececea 60%,#e2e2de);color:#141414}
+.diag-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.14) 1px,transparent 1.4px);background-size:14px 14px;opacity:.5}
+.diag-panel{position:absolute;top:-8%;height:116%;overflow:hidden;clip-path:polygon(38% 0,100% 0,62% 100%,0 100%);will-change:transform;transition:filter .4s}
+.diag-panel img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12);transform:scale(1.18);transition:filter .45s,transform .6s cubic-bezier(.22,1,.36,1)}
+.diag-panel:hover img{filter:none;transform:scale(1.08)}
+.diag-panel.p1{left:16%;width:17%}
+.diag-panel.p2{left:34%;width:19%}
+.diag-panel.p3{right:20%;width:17%}
+.diag-panel.p4{right:4%;width:15%}
+.diag-char{position:absolute;z-index:3;left:50%;bottom:0;height:96svh;transform:translateX(-50%);will-change:transform;pointer-events:none;filter:drop-shadow(0 30px 44px rgba(0,0,0,.35))}
+.diag-list{position:absolute;z-index:5;left:clamp(16px,3.5vw,52px);top:24%;display:grid;gap:12px;font-size:14px}
+.diag-tag{background:#111;color:#fff;font-family:Georgia,serif;font-style:italic;font-size:17px;padding:5px 34px 5px 12px;clip-path:polygon(0 0,100% 0,92% 100%,0 100%);margin-bottom:8px}
+.diag-list a{color:#555;text-decoration:none;transition:color .25s,transform .25s}
+.diag-list a:hover{color:#000;transform:translateX(6px)}
+.diag-plus{font-weight:800;color:#111;margin-top:6px}
+.diag-plus small{font-weight:500;color:#888;font-size:11px;letter-spacing:.08em}
+.diag-more{position:absolute;z-index:5;right:clamp(18px,5vw,72px);top:38%;color:#111;font-size:14px;font-weight:700;border-bottom:2px solid var(--lime);padding-bottom:4px}
+.diag-name{position:absolute;z-index:5;left:50%;transform:translateX(-50%);bottom:5svh;text-align:center;width:94vw}
+.diag-name h2{font-family:Georgia,"Playfair Display",serif;font-weight:600;font-size:clamp(34px,6.5vw,72px);color:#141414!important;line-height:1}
+.diag-name span{display:block;margin-top:10px;font-size:10px;letter-spacing:.34em;color:#777}
+@media(max-width:700px){
+ .diag-panel.p1{left:2%;width:26%}.diag-panel.p2{left:27%;width:28%}
+ .diag-panel.p3{right:16%;width:26%}.diag-panel.p4{right:-6%;width:24%}
+ .diag-char{height:90svh}
+ .diag-list{top:15%;font-size:12px;gap:9px;background:rgba(247,247,244,.72);padding:12px 14px;border-radius:10px;backdrop-filter:blur(5px)}
+ .diag-tag{font-size:14px}
+ .diag-more{top:auto;bottom:19svh;right:18px;background:#111;color:#fff;padding:11px 20px;border-radius:999px;border:0}
+ .diag-name{bottom:4svh}
+}
+.diag-item{display:block;background:none;border:0;text-align:left;font:inherit;color:#555;cursor:pointer;padding:2px 0;transition:color .25s,transform .25s}
+.diag-item small{color:#999;font-size:11px;letter-spacing:.06em}
+.diag-item:hover{color:#000;transform:translateX(6px)}
+.diag-item.on{color:#000}
+.diag-item.on b{border-bottom:3px solid var(--lime)}
+.diag-item.plus{font-weight:800;color:#111;margin-top:6px}
+.diag-char.swap{opacity:0;transform:translateX(-46%) translateY(30px) scale(.96)!important}
+.diag-char{transition:opacity .38s}
+.diag-panel img.swap{opacity:0}
+.diag-panel img{transition:opacity .38s,filter .45s,transform .6s cubic-bezier(.22,1,.36,1)}

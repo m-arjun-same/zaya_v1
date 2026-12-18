@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Saira+Condensed:wght@600;700;800&family=Caveat:wght@700&family=Mona+Sans:ital,wght@0,400;0,600;0,800;1,600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=41">
 </head>
 <body>
 <div id="loader"><b>Zaya — Sydney</b></div>
@@ -178,21 +178,25 @@
 
 </div>
 
-<section class="store">
-<div class="store-grid">
-<div class="store-head">
-<div class="micro">The Zaya store</div>
-<h2 class="h-mix">Saturday<br><span class="ser">nights</span></h2>
-<p>Tickets, booths and birthday packages — sorted direct, no middlemen. One night a week, done properly.</p>
-<a class="pill" href="https://wa.me/61470528741?text=Hi%20ZAYA%2C%20tickets%20please" target="_blank" rel="noopener">Get tickets ↗</a>
+<section class="diag-sec" id="saturdayNights">
+<div class="diag-pin">
+<div class="diag-dots"></div>
+<div class="diag-panel p1"><img src="assets/real/z22.webp" alt=""></div>
+<div class="diag-panel p2"><img src="assets/real/z05.webp" alt=""></div>
+<div class="diag-panel p3"><img src="assets/real/z23.webp" alt=""></div>
+<div class="diag-panel p4"><img src="assets/real/z20.webp" alt=""></div>
+<img class="diag-char" id="diagChar" src="assets/footer-dj.png" alt="ZAYA character">
+<div class="diag-list" id="diagList">
+<div class="diag-tag">Characters</div>
+<button class="diag-item on" data-c="0">· <b>The DJ</b> <small>Afro House All Night</small></button>
+<button class="diag-item" data-c="1">· <b>The Host</b> <small>Stevie Melani</small></button>
+<button class="diag-item" data-c="2">· <b>The VIP</b> <small>Booths &amp; Bottles</small></button>
+<button class="diag-item" data-c="3">· <b>The Birthday Star</b> <small>Packages</small></button>
+<button class="diag-item plus" data-c="4">+ <b>Protagonist</b> <small>You, This Saturday</small></button>
+<div class="diag-plus">+ Weapons <small>Sound · Lights · Bottles</small></div>
 </div>
-<figure class="store-main"><img src="assets/real/z05.webp" alt="ZAYA Saturday night"></figure>
-<div class="store-gold"><span class="script">grand opening</span><b>19 Dec 2026</b><span>36 Bayswater Rd<br>Potts Point</span></div>
-</div>
-<div class="store-row">
-<figure><img src="assets/real/z22.webp" alt=""><figcaption>VIP booth</figcaption></figure>
-<figure><img src="assets/real/z23.webp" alt=""><figcaption>Bottle service</figcaption></figure>
-<figure><img src="assets/real/z20.webp" alt=""><figcaption>The room</figcaption></figure>
+<a class="diag-more" href="https://wa.me/61470528741?text=Hi%20ZAYA%2C%20tickets%20please" target="_blank" rel="noopener">Join the Cast ↗</a>
+<div class="diag-name"><h2 id="diagName">The DJ</h2><span id="diagSub">AFRO HOUSE · HOUSE · IBIZA ANTHEMS</span></div>
 </div>
 </section>
 
@@ -261,6 +265,6 @@ document.getElementById("booths").innerHTML=h;
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="app.js?v=34"></script>
+<script src="app.js?v=37"></script>
 </body>
 </html>
