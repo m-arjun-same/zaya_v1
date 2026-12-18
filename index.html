@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Saira+Condensed:wght@600;700;800&family=Caveat:wght@700&family=Mona+Sans:ital,wght@0,400;0,600;0,800;1,600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="style.css?v=38">
 </head>
 <body>
 <div id="loader"><b>Zaya — Sydney</b></div>
@@ -178,42 +178,36 @@
 
 </div>
 
-<section class="split-sec" data-from="100" data-to="0">
-<div class="split-pin">
-<div class="split-black"></div>
-<div class="split-labels"><span>THE ZAYA STORE</span><span>EST. POTTS POINT</span></div>
-<h2 class="split-word">SATURDAY NIGHTS</h2>
-<img class="split-char" src="assets/footer-dj.png" alt="ZAYA DJ statue">
-<div class="split-cards">
+<section class="store">
+<div class="store-grid">
+<div class="store-head">
+<div class="micro">The Zaya store</div>
+<h2 class="h-mix">Saturday<br><span class="ser">nights</span></h2>
+<p>Tickets, booths and birthday packages — sorted direct, no middlemen. One night a week, done properly.</p>
+<a class="pill" href="https://wa.me/61470528741?text=Hi%20ZAYA%2C%20tickets%20please" target="_blank" rel="noopener">Get tickets ↗</a>
+</div>
+<figure class="store-main"><img src="assets/real/z05.webp" alt="ZAYA Saturday night"></figure>
+<div class="store-gold"><span class="script">grand opening</span><b>19 Dec 2026</b><span>36 Bayswater Rd<br>Potts Point</span></div>
+</div>
+<div class="store-row">
 <figure><img src="assets/real/z22.webp" alt=""><figcaption>VIP booth</figcaption></figure>
 <figure><img src="assets/real/z23.webp" alt=""><figcaption>Bottle service</figcaption></figure>
 <figure><img src="assets/real/z20.webp" alt=""><figcaption>The room</figcaption></figure>
 </div>
-<div class="split-plaque"><span>grand opening</span><b>19 Dec 2026</b><small>36 Bayswater Rd, Potts Point</small></div>
-<p class="split-copy">Tickets, booths and birthday packages — sorted direct, no middlemen. One night a week, done properly.</p>
-<a class="split-pill" href="https://wa.me/61470528741?text=Hi%20ZAYA%2C%20tickets%20please" target="_blank" rel="noopener">GET TICKETS</a>
-</div>
 </section>
 
-<section class="split-sec" data-from="0" data-to="100">
-<div class="split-pin">
-<div class="split-black"></div>
-<div class="split-labels"><span>SOUNDS &amp; SATURDAYS</span><span>AFRO · HOUSE · IBIZA</span></div>
-<h2 class="split-word">AFRO HOUSE</h2>
-<img class="split-char" src="assets/door-left.png" alt="ZAYA DJ statue">
-<div class="split-chips"><span>House</span><span>IBIZA</span><span>Euro anthems</span><span>VIP TABLES</span><span>Bottles</span><span>BIRTHDAYS</span></div>
-<p class="split-copy">Afro House, House, Ibiza-inspired anthems and Euro classics — the sound of every Saturday at ZAYA.</p>
-<a class="split-pill" href="saturdays.html" data-wipe>SEE SATURDAYS</a>
+<section class="partners">
+<span class="script diag">saturdays</span>
+<div class="partners-head">
+<h2 class="h-mix">Sounds<br><span class="ser">&amp;saturdays</span></h2>
+<p>Afro House, House, Ibiza-inspired anthems and Euro classics — the sound of every Saturday at ZAYA.</p>
 </div>
+<div class="logo-row"><span>AFRO HOUSE</span><span class="ser">House</span><span>IBIZA</span><span class="ser">Euro anthems</span><span>VIP TABLES</span><span class="ser">Bottles</span><span>BIRTHDAYS</span></div>
 </section>
 
-<section class="split-sec" data-from="100" data-to="100">
-<div class="split-pin">
-<div class="split-black"></div>
-<div class="split-labels"><span>WHAT'S UP ON SOCIALS</span><span>@ZAYASYDNEY</span></div>
-<h2 class="split-word">WHAT'S UP</h2>
-<img class="split-char bust" src="assets/hero-bust2.png" alt="ZAYA DJ statue">
-<div class="split-cards fan7">
+<section class="socials">
+<div class="soc-badge">z.</div><h2 class="h-mix">What's up<br><span class="ser">on socials</span></h2>
+<div class="fan">
 <figure><img src="assets/real/z24.webp" alt=""></figure>
 <figure><img src="assets/real/z25.webp" alt=""></figure>
 <figure><img src="assets/real/z26.webp" alt=""></figure>
@@ -222,13 +216,11 @@
 <figure><img src="assets/real/z29.webp" alt=""></figure>
 <figure><img src="assets/real/z30.webp" alt=""></figure>
 </div>
-<p class="split-copy">Follow ZAYA on social media — every Saturday, all night.</p>
-<div class="split-links">
+<p class="soc-follow">Follow ZAYA on social media</p><div class="soc-links">
 <a href="https://instagram.com/zayasydney" target="_blank" rel="noopener">Instagram ↗</a>
 <a href="https://tiktok.com/@Zayasydney" target="_blank" rel="noopener">TikTok ↗</a>
 <a href="https://wa.me/61470528741" target="_blank" rel="noopener">WhatsApp ↗</a>
 <a href="mailto:info@zayasydney.com">Email ↗</a>
-</div>
 </div>
 </section>
 </main>
@@ -269,6 +261,6 @@ document.getElementById("booths").innerHTML=h;
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="app.js?v=35"></script>
+<script src="app.js?v=34"></script>
 </body>
 </html>
