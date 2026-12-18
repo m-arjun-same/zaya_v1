@@ -1232,3 +1232,32 @@ section.hero::before{display:none}
 section.hero::after{background:linear-gradient(180deg,rgba(13,12,18,.34) 0%,transparent 30%,transparent 68%,rgba(13,12,18,.55) 100%)}
 section.hero .contours{display:none}
 @media(max-width:640px){section.hero{background-position:66% center!important}}
+
+/* ===== TOMORROW grand opening (replaces bridge crowd section) ===== */
+.tmr-stage{height:240svh;position:relative;background:#07080a}
+.tmr-stage::before,.tmr-stage::after{content:none!important}
+.tmr-pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#0a0c07}
+.tmr-plate{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:50% 18%;will-change:transform}
+.tmr-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 26%,transparent 52%,rgba(0,0,0,.72) 88%)}
+.tmr-glow{position:absolute;inset:0;background:radial-gradient(55% 38% at 50% 34%,rgba(182,255,0,.16),transparent 70%);mix-blend-mode:screen}
+.tmr-count{position:absolute;z-index:8;top:96px;right:clamp(16px,4vw,44px);text-align:right;font-size:11px;letter-spacing:.3em;color:#e8eadf;text-shadow:0 2px 12px #000}
+.tmr-count b{display:block;font-size:clamp(17px,3.4vw,26px);letter-spacing:.08em;color:var(--lime);margin-top:4px;font-variant-numeric:tabular-nums}
+.tmr-copy{position:absolute;z-index:6;left:0;right:0;top:47%;transform:translateY(-50%);text-align:center;padding:0 14px;color:#fff}
+.tmr-kicker{display:flex;align-items:center;gap:16px;justify-content:center;letter-spacing:.55em;text-indent:.55em;font-size:clamp(11px,2.6vw,15px);font-weight:700;text-shadow:0 2px 18px #000}
+.tmr-kicker:before,.tmr-kicker:after{content:"";height:1px;width:min(16vw,150px);background:rgba(255,255,255,.75)}
+.tmr-word{width:max-content;margin:0 auto;font-family:"Saira Condensed",Arial,sans-serif;font-weight:800;white-space:nowrap;color:var(--lime)!important;font-size:clamp(66px,17.5vw,230px);line-height:.98;text-shadow:0 0 34px rgba(182,255,0,.35),0 4px 30px rgba(0,0,0,.6)}
+.tmr-word span{display:inline-block;opacity:0;transform:translateY(46px) rotate(3deg);will-change:transform,opacity}
+.tmr-meta{margin-top:16px;font-size:clamp(13px,3.4vw,19px);letter-spacing:.22em;font-weight:700;text-shadow:0 2px 16px #000}
+.tmr-addr{margin-top:7px;font-size:clamp(11px,2.8vw,14px);letter-spacing:.3em;color:#e6e8dc;text-shadow:0 2px 14px #000}
+.tmr-cta{display:inline-block;margin-top:26px;background:var(--lime);color:#0a0c05;font-weight:800;letter-spacing:.06em;font-size:clamp(15px,3.6vw,19px);padding:16px 34px;border-radius:999px;box-shadow:0 0 34px rgba(182,255,0,.45);transition:transform .25s}
+.tmr-cta:hover{transform:scale(1.05)}
+.tmr-tape{font-family:"Saira Condensed",Arial,sans-serif;position:absolute;left:-12vw;width:124vw;overflow:hidden;white-space:nowrap;background:#ffe600;color:#111;font-weight:800;box-shadow:0 14px 34px rgba(0,0,0,.45);will-change:transform}
+.tmr-track{display:inline-block;will-change:transform;padding:.42em 0}
+.tmr-tape i{font-style:normal;padding:0 .9em}
+.tmr-tape:before,.tmr-tape:after{content:"";position:absolute;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,#111 0 14px,transparent 14px 26px);opacity:.85}
+.tmr-tape:before{top:3px}.tmr-tape:after{bottom:3px}
+.tmr-back{z-index:3;top:20.5%;transform:rotate(-4deg);font-size:clamp(13px,2.6vw,20px);opacity:.68}
+.tmr-front{z-index:7;bottom:19%;transform:rotate(-3.2deg);font-size:clamp(17px,4.4vw,32px)}
+.tmr-fore{z-index:9;bottom:4.5%;transform:rotate(2.4deg) scale(1.12);font-size:clamp(20px,5.4vw,40px);filter:blur(2.5px);opacity:.95;pointer-events:none}
+@media(min-width:700px){.tmr-back{top:15%}}
+@media(prefers-reduced-motion:reduce){.tmr-word span{opacity:1;transform:none}}
