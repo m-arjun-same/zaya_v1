@@ -333,7 +333,7 @@ gsap.utils.toArray(".story-manifesto .mline").forEach(function(l,i){
 
 /* about bg video: play only while section is on screen */
 (function(){
-var vs=document.querySelectorAll(".about-bg-video,.about-media-video");if(!vs.length)return;
+var vs=document.querySelectorAll(".about-bg-video,.about-media-video,.page-bg-video");if(!vs.length)return;
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 if(navigator.connection&&navigator.connection.saveData)return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){
