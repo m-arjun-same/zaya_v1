@@ -109,7 +109,7 @@ function upload(i){var v=vids[i];if(v.readyState<2)return;
  try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v);}catch(e){}}
 
 /* state */
-var cur=0,flip=0,dir=1,anim=null,tilt={x:0,y:0},tiltT={x:0,y:0};
+var cur=0,flip=0,dir=1,anim=null,targetPage=null,tilt={x:0,y:0},tiltT={x:0,y:0};
 function pad(n){return (n<10?"0":"")+n;}
 function setMeta(i){nameEl.textContent=PAGES[i].name;kickEl.textContent=PAGES[i].kicker;
  capEl.textContent=PAGES[i].caption;countEl.textContent=pad(i+1)+" / "+pad(PAGES.length);}
@@ -144,7 +144,7 @@ function frame(){
  tilt.x+=(tiltT.x-tilt.x)*0.06;tilt.y+=(tiltT.y-tilt.y)*0.06;
  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  if(flip>0.001){
-   var under=dir>0?(cur+1)%PAGES.length:(cur+PAGES.length-1)%PAGES.length;
+   var under=targetPage!==null?targetPage:(dir>0?(cur+1)%PAGES.length:(cur+PAGES.length-1)%PAGES.length);
    drawLayer(under,0,1,0.92);
    drawLayer(cur,flip,dir,1,1);
  }else drawLayer(cur,0,1,1);
@@ -153,19 +153,20 @@ frame();
 
 /* flip control */
 function ease(t){return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
-function animateFlip(d,from,done){
+function animateFlip(d,from,done,target){
  if(anim)cancelAnimationFrame(anim);
+ targetPage=(target===undefined?null:target);
  dir=d;var t0=performance.now(),dur=980*(1-from);
  function step(now){var t=Math.min(1,(now-t0)/dur);
    flip=from+(1-from)*ease(t);
    if(t<1)anim=requestAnimationFrame(step);
-   else{anim=null;flip=0;cur=(cur+d+PAGES.length)%PAGES.length;setMeta(cur);playOnly();if(done)done();}}
+   else{anim=null;flip=0;cur=targetPage!==null?targetPage:(cur+d+PAGES.length)%PAGES.length;targetPage=null;setMeta(cur);playOnly();if(done)done();}}
  anim=requestAnimationFrame(step);
 }
-function goTo(i){if(i===cur||anim)return;
- /* flip forward through pages quickly to target */
- var steps=(i-cur+PAGES.length)%PAGES.length;
- (function next(){if(steps--<=0)return;animateFlip(1,0,next);})();}
+function goTo(i){if(i===cur)return;
+ if(anim){cancelAnimationFrame(anim);anim=null;flip=0;targetPage=null;}
+ /* one direct flip straight to the tapped page */
+ animateFlip(i>cur?1:-1,0,null,i);}
 stage.addEventListener("pointermove",function(e){
  var r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
  cursor.style.transform="translate("+(x+14)+"px,"+(y-8)+"px)";
