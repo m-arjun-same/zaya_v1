@@ -271,7 +271,7 @@ if(document.querySelector(".hero")){
 }
 
 /* headings + copy reveal once, in reading order */
-gsap.utils.toArray("section h1:not(.sr),section h2,section h3").forEach(function(el){
+gsap.utils.toArray("section h1:not(.sr):not(.venue-title),section h2,section h3").forEach(function(el){
  if(el.closest(".story-manifesto"))return;
  gsap.from(el,{y:54,opacity:0,duration:1.05,
   scrollTrigger:{trigger:el,start:"top 88%",once:true}});

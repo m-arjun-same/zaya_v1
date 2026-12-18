@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Caveat:wght@700&family=Mona+Sans:ital,wght@0,400;0,600;0,800;1,600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
-<body class="dark">
+<body class="dark venue-page">
 <div id="wipe"><b>ZAYA</b></div>
 
 <header>
@@ -53,28 +53,51 @@
 </div>
 </nav>
 
-<main>
+<main class="venue-main">
+<div id="venueLoader" aria-hidden="true"><span id="venuePct">0%</span></div>
 
-<div id="venueCarousel"></div>
+<section class="venue-hero">
+<h1 class="venue-title">THE VENUE</h1>
+<div class="venue-stage" id="venueStage">
+<canvas id="venueGL"></canvas>
+<div class="venue-page-name" id="venueName">MAIN ROOM</div>
+<div class="venue-page-meta"><span id="venueKicker">36 Bayswater Rd</span><span id="venueCount">01 / 07</span></div>
+<div class="venue-cursor" id="venueCursor">FLIP PAGE &gt;&gt;</div>
+</div>
+<p class="venue-caption" id="venueCaption">The floor, the lasers, the drop — every Saturday 10 PM to 3 AM.</p>
+</section>
 
+<section class="venue-manifesto">
+<p>ZAYA IS POTTS POINT'S SATURDAY-ONLY PREMIUM NIGHTCLUB — AFRO HOUSE, HOUSE, IBIZA-INSPIRED SOUNDS AND EURO ANTHEMS, EVERY SATURDAY 10 PM TO 3 AM.</p>
+</section>
 
+<section class="venue-grid" id="venueGrid" aria-label="Venue spaces"></section>
+
+<section class="venue-contact">
+<div>
+<h2>CONTACT</h2>
+<a href="https://wa.me/61470528741?text=Hi%20ZAYA%2C%20I%20want%20to%20book%20for%20Saturday" target="_blank" rel="noopener">WHATSAPP — BOOK A TABLE</a>
+<a href="mailto:info@zayasydney.com">INFO@ZAYASYDNEY.COM</a>
+<span>36 BAYSWATER RD, POTTS POINT NSW 2011</span>
+</div>
+<div>
+<h2>FIND US</h2>
+<a href="booking.html">TICKETS</a>
+<a href="saturdays.html">SATURDAYS</a>
+<a href="inside.html">INSIDE ZAYA</a>
+</div>
+</section>
+
+<footer class="venue-foot">
+<div class="venue-foot-word">ZAYA</div>
+<div class="venue-legal"><span>ZAYA SYDNEY 2026©</span><span>SATURDAYS ONLY</span><span>18+ ONLY</span></div>
+</footer>
 </main>
-<script src="carousel.js?v=1"></script>
-<script>
-CurvedLensCarousel(document.getElementById("venueCarousel"),[
-{title:"Main Room",kicker:"36 Bayswater Rd",caption:"The floor, the lasers, the drop — every Saturday 10 PM to 3 AM.",image:"assets/real/z24.webp"},
-{title:"VIP Booths",kicker:"Tables",caption:"Fourteen booths around the floor. Book direct on WhatsApp.",image:"assets/real/z25.webp"},
-{title:"DJ Booth",kicker:"The sound",caption:"Afro House, House, Ibiza-inspired and Euro anthems.",image:"assets/real/z26.webp"},
-{title:"Bottle Service",kicker:"Premium",caption:"Sparklers and ceremony at your table.",image:"assets/real/z27.webp"},
-{title:"Birthdays",kicker:"Exclusive events",caption:"Your night, handled direct — no dead forms.",image:"assets/real/z28.webp"},
-{title:"Dancefloor",kicker:"Saturdays only",caption:"Hands up til close. 18+ only.",image:"assets/real/z29.webp"},
-{title:"The Booths",kicker:"Party hall",caption:"Where the night lands between drops.",image:"assets/real/z30.webp"}
-],{label:"ZAYA — The Venue",bend:0.55,background:"#0d0c12",ink:"#F4F4ED",height:"100svh"});
-</script>
+<script src="venue.js?v=2"></script>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="app.js?v=29"></script>
+<script src="app.js?v=30"></script>
 </body>
 </html>
