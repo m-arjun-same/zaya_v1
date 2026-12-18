@@ -449,3 +449,19 @@ lines.forEach(function(l,i){
   scrollTrigger:{trigger:".story",start:"top 78%",end:"top 18%",scrub:1}});
 });
 })();
+
+/* owner song + hero DJ parallax */
+(function(){
+var btn=document.getElementById("songBtn"),au=document.getElementById("ownerSong");
+if(btn&&au){btn.addEventListener("click",function(){
+ if(au.paused){au.play();document.body.classList.add("song-on");btn.querySelector(".song-ico").textContent="❚❚";}
+ else{au.pause();document.body.classList.remove("song-on");btn.querySelector(".song-ico").textContent="▶";}
+});}
+var hero=document.querySelector(".hero"),dj=document.querySelector(".hero-bust");
+if(hero&&dj&&matchMedia("(pointer:fine)").matches){
+ hero.addEventListener("mousemove",function(e){
+  var x=(e.clientX/innerWidth-.5)*18,y=(e.clientY/innerHeight-.5)*10;
+  dj.style.translate=x+"px "+y+"px";
+ });
+}
+})();

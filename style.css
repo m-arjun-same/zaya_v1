@@ -947,3 +947,36 @@ footer{background:linear-gradient(to bottom,var(--lime),#eef7c8 18%,var(--cream)
  .hn-ser,.hn-grot{font-size:21.5vw}
  .hero-bust{bottom:9vh}
 }
+/* hero DJ animations + owner song */
+.dj-glow{position:absolute;left:55%;bottom:2vh;width:min(760px,90vw);aspect-ratio:1.6;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(210,255,0,.5),rgba(210,255,0,0) 65%);z-index:1;pointer-events:none;animation:glowpulse 1.06s ease-in-out infinite alternate}
+@keyframes glowpulse{from{opacity:.45;transform:translateX(-50%) scale(.96)}to{opacity:.95;transform:translateX(-50%) scale(1.05)}}
+.hero-bust{animation:djbob 1.06s ease-in-out infinite alternate;transform-origin:50% 90%}
+@keyframes djbob{from{transform:translateX(-50%) translateY(0) rotate(-.5deg)}to{transform:translateX(-50%) translateY(-14px) rotate(.5deg)}}
+body.song-on .hero-bust{animation-duration:.53s}
+body.song-on .dj-glow{animation-duration:.53s}
+.song-btn{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:12px;background:var(--olive);color:var(--cream);border:0;border-radius:999px;padding:10px 20px 10px 12px;cursor:pointer;box-shadow:0 14px 34px rgba(40,44,32,.3);font-family:var(--grot);transition:transform .25s}
+.song-btn:hover{transform:translateX(-50%) translateY(-2px)}
+.song-ico{width:40px;height:40px;border-radius:50%;background:var(--lime);color:var(--black);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.song-txt{text-align:left;line-height:1.15}
+.song-txt b{display:block;font-family:var(--cond);font-size:19px;letter-spacing:.03em;text-transform:uppercase}
+.song-txt small{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.eq{display:flex;align-items:flex-end;gap:3px;height:20px}
+.eq i{width:4px;height:6px;background:var(--lime);border-radius:2px}
+body.song-on .eq i{animation:eqbar .45s ease-in-out infinite alternate}
+body.song-on .eq i:nth-child(2){animation-delay:.12s}
+body.song-on .eq i:nth-child(3){animation-delay:.24s}
+body.song-on .eq i:nth-child(4){animation-delay:.06s}
+@keyframes eqbar{from{height:5px}to{height:20px}}
+@media(max-width:820px){
+ .song-btn{bottom:14px;padding:8px 16px 8px 10px;max-width:92vw}
+ .song-txt b{font-size:16px}
+ .dj-glow{left:60%}
+}
+@media(prefers-reduced-motion:reduce){.hero-bust,.dj-glow{animation:none}}
+@media(max-width:820px){
+ .song-btn{left:auto;right:12px;transform:none;bottom:52px;padding:7px 14px 7px 8px;gap:9px}
+ .song-btn:hover{transform:none}
+ .song-ico{width:34px;height:34px}
+ .song-txt b{font-size:14px;white-space:nowrap}
+ .song-txt small{font-size:8px;white-space:nowrap}
+}
