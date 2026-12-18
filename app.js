@@ -330,3 +330,14 @@ gsap.utils.toArray(".story-manifesto .mline").forEach(function(l,i){
   scrollTrigger:{trigger:".story",start:"top 72%",once:true}});
 });
 })();
+
+/* about bg video: play only while section is on screen */
+(function(){
+var v=document.querySelector(".about-bg-video");if(!v)return;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+if(navigator.connection&&navigator.connection.saveData)return;
+new IntersectionObserver(function(es){es.forEach(function(e){
+ if(e.isIntersecting){var p=v.play();if(p)p.catch(function(){});}
+ else v.pause();
+});},{threshold:.12}).observe(v);
+})();
