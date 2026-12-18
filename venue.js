@@ -37,7 +37,12 @@ var grid=document.getElementById("venueGrid");
 PAGES.forEach(function(p,i){
  var a=document.createElement("button");a.type="button";a.className="venue-cell vc"+i;
  a.innerHTML='<img src="'+p.poster+'" alt="'+p.name+'"><span class="venue-cell-t">'+p.name+'</span><span class="venue-cell-w">&#10148; FLIP TO PAGE</span>';
- a.addEventListener("click",function(){goTo(i);window.scrollTo({top:0,behavior:"smooth"});});
+ a.addEventListener("click",function(){
+   var far=window.scrollY>window.innerHeight*0.5;
+   window.scrollTo({top:0,behavior:"smooth"});
+   /* flip AFTER reaching hero so the flip is seen, not finished during scroll */
+   setTimeout(function(){goTo(i);},far?750:60);
+ });
  grid.appendChild(a);
 });
 
